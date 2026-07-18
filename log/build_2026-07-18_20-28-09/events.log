@@ -1,0 +1,75 @@
+[0.000000] (-) TimerEvent: {}
+[0.000232] (-) JobUnselected: {'identifier': 'pug_description'}
+[0.000550] (pug_app) JobQueued: {'identifier': 'pug_app', 'dependencies': OrderedDict()}
+[0.000773] (pug_app) JobStarted: {'identifier': 'pug_app'}
+[0.099680] (-) TimerEvent: {}
+[0.199891] (-) TimerEvent: {}
+[0.300199] (-) TimerEvent: {}
+[0.400390] (-) TimerEvent: {}
+[0.500595] (-) TimerEvent: {}
+[0.600785] (-) TimerEvent: {}
+[0.700991] (-) TimerEvent: {}
+[0.801192] (-) TimerEvent: {}
+[0.901375] (-) TimerEvent: {}
+[1.001550] (-) TimerEvent: {}
+[1.101728] (-) TimerEvent: {}
+[1.201940] (-) TimerEvent: {}
+[1.302108] (-) TimerEvent: {}
+[1.402323] (-) TimerEvent: {}
+[1.416160] (pug_app) Command: {'cmd': ['/usr/bin/python3', '-W', 'ignore:setup.py install is deprecated', '-W', 'ignore:easy_install command is deprecated', 'setup.py', 'egg_info', '--egg-base', '../../build/pug_app', 'build', '--build-base', '/home/laveesh/pug2_ws/build/pug_app/build', 'install', '--record', '/home/laveesh/pug2_ws/build/pug_app/install.log', '--install-scripts', '$base/lib/pug_app', '--single-version-externally-managed', 'install_data'], 'cwd': '/home/laveesh/pug2_ws/src/pug_app', 'env': {'GJS_DEBUG_TOPICS': 'JS ERROR;JS LOG', 'LESSOPEN': '| /usr/bin/lesspipe %s', 'VSCODE_CWD': '/home/laveesh', 'GZ_SIM_RESOURCE_PATH': '/opt/ros/jazzy/share', 'USER': 'laveesh', 'ANTIGRAVITY_SOURCE_METADATA': '{"tool":{"conversationId":"1e8b71a3-312b-45b4-8cb7-e7c91f173a94","stepIndex":88,"toolCall":{"id":"toolu_vrtx_0124FBNDy9rFeccy6qgBgUNn","name":"run_command","argumentsJson":"{\\"CommandLine\\":\\"cd /home/laveesh/pug2_ws \\\\u0026\\\\u0026 colcon build --packages-select pug_app 2\\\\u003e\\\\u00261 | tail -10\\",\\"Cwd\\":\\"/home/laveesh/pug2_ws\\",\\"WaitMsBeforeAsync\\":30000,\\"toolAction\\":\\"Rebuilding pug_app\\",\\"toolSummary\\":\\"Rebuilding after adding __init__.py\\"}","originalName":"run_command"}}}', 'VSCODE_NLS_CONFIG': '{"userLocale":"en-us","osLocale":"en-us","resolvedLanguage":"en","defaultMessagesFile":"/opt/antigravity/resources/app/out/nls.messages.json","locale":"en-us","availableLanguages":{}}', 'GZ_CONFIG_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/share/gz:/opt/ros/jazzy/opt/sdformat_vendor/share/gz:/opt/ros/jazzy/opt/gz_gui_vendor/share/gz:/opt/ros/jazzy/opt/gz_transport_vendor/share/gz:/opt/ros/jazzy/opt/gz_rendering_vendor/share/gz:/opt/ros/jazzy/opt/gz_plugin_vendor/share/gz:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/share/gz:/opt/ros/jazzy/opt/gz_msgs_vendor/share/gz:/opt/ros/jazzy/opt/gz_common_vendor/share/gz', 'XDG_SESSION_TYPE': 'wayland', 'CLUTTER_DISABLE_MIPMAPPED_TEXT': '1', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/lib:/opt/ros/jazzy/opt/gz_sensors_vendor/lib:/opt/ros/jazzy/opt/gz_physics_vendor/lib:/opt/ros/jazzy/opt/sdformat_vendor/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_gui_vendor/lib:/opt/ros/jazzy/opt/gz_transport_vendor/lib:/opt/ros/jazzy/opt/gz_rendering_vendor/lib:/opt/ros/jazzy/opt/gz_plugin_vendor/lib:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/lib:/opt/ros/jazzy/opt/gz_msgs_vendor/lib:/opt/ros/jazzy/opt/gz_common_vendor/lib:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_tools_vendor/lib:/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib:/opt/ros/jazzy/opt/gz_dartsim_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/laveesh', 'CHROME_DESKTOP': 'antigravity-ide.desktop', 'OLDPWD': '/home/laveesh/pug2_ws', 'DESKTOP_SESSION': 'ubuntu', 'VSCODE_IPC_HOOK': '/run/user/1000/vscode-d940cfea-1.10-main.sock', 'GIO_LAUNCHED_DESKTOP_FILE': '/home/laveesh/.local/share/applications/antigravity-ide.desktop', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'PAGER': 'cat', 'MANAGERPID': '1995', 'SYSTEMD_EXEC_PID': '2268', 'IM_CONFIG_CHECK_ENV': '1', 'GSM_SKIP_SSH_AGENT_WORKAROUND': 'true', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'ANTIGRAVITY_AGENT': '1', 'GIO_LAUNCHED_DESKTOP_FILE_PID': '13099', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'IM_CONFIG_PHASE': '1', 'WAYLAND_DISPLAY': 'wayland-0', 'COLCON_PREFIX_PATH': '/home/laveesh/pug2_ws/install', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'laveesh', 'JOURNAL_STREAM': '9:13294', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.Shell@wayland.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'USERNAME': 'laveesh', 'TERM': 'dumb', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'FC_FONTATIONS': '1', 'ANTIGRAVITY_EDITOR_APP_ROOT': '/opt/antigravity/resources/app', 'PATH': '/home/laveesh/.gemini/antigravity-ide/bin:/home/laveesh/.local/bin:/home/laveesh/.local/bin:/home/laveesh/.local/bin:/opt/ros/jazzy/opt/gz_msgs_vendor/bin:/opt/ros/jazzy/opt/gz_tools_vendor/bin:/opt/ros/jazzy/opt/gz_ogre_next_vendor/bin:/opt/ros/jazzy/bin:/home/laveesh/.local/bin:/home/laveesh/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin', 'SESSION_MANAGER': 'local/laveesh-HP-Laptop-15s-fq2xxx:@/tmp/.ICE-unix/2235,unix/laveesh-HP-Laptop-15s-fq2xxx:/tmp/.ICE-unix/2235', 'INVOCATION_ID': '64556590ff934444b84b4ce5ee71efaa', 'XDG_MENU_PREFIX': 'gnome-', 'GNOME_SETUP_DISPLAY': ':1', 'XDG_RUNTIME_DIR': '/run/user/1000', 'GDK_BACKEND': 'wayland', 'DISPLAY': ':0', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.YY7LS3', 'LS_COLORS': '', 'SBX_CHROME_API_RQ': '1', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'AMENT_PREFIX_PATH': '/home/laveesh/pug2_ws/install/pug_description:/home/laveesh/pug2_ws/install/pug_app:/opt/ros/jazzy', 'SHELL': '/bin/bash', 'ANTIGRAVITY_LS_ADDRESS': 'localhost:34729', 'QT_ACCESSIBILITY': '1', 'GDMSESSION': 'ubuntu', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'GJS_DEBUG_OUTPUT': 'stderr', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'GIT_PAGER': 'cat', 'QT_IM_MODULE': 'ibus', 'ANTIGRAVITY_TRAJECTORY_ID': '842f0900-2192-4317-883b-a26e5d27eec4', 'PWD': '/home/laveesh/pug2_ws/build/pug_app', 'TURTLEBOT3_MODEL': 'waffle', 'LC_ALL': 'en_US.UTF-8', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'VSCODE_CODE_CACHE_PATH': '/home/laveesh/.config/Antigravity IDE/CachedData/e0b7a2bcf575cfba10528c4e7c10bd3ce2d7769a', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'PYTHONPATH': '/home/laveesh/pug2_ws/build/pug_app/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/laveesh/pug2_ws/install/pug_app/lib/python3.12/site-packages:/home/laveesh/pug2_ws/install/pug_app/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages', 'COLCON': '1', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'ANTIGRAVITY_CSRF_TOKEN': 'b8ee9fb8-00dd-44a6-af5e-d536e7ef667b', 'CMAKE_PREFIX_PATH': '/home/laveesh/pug2_ws/install/pug_description:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor', 'VSCODE_PID': '13099'}, 'shell': False}
+[1.502415] (-) TimerEvent: {}
+[1.602605] (-) TimerEvent: {}
+[1.620489] (pug_app) StderrLine: {'line': b'/usr/lib/python3/dist-packages/setuptools/dist.py:744: SetuptoolsDeprecationWarning: Invalid dash-separated options\n'}
+[1.620748] (pug_app) StderrLine: {'line': b'!!\n'}
+[1.620901] (pug_app) StderrLine: {'line': b'\n'}
+[1.621009] (pug_app) StderrLine: {'line': b'        ********************************************************************************\n'}
+[1.621149] (pug_app) StderrLine: {'line': b"        Usage of dash-separated 'script-dir' will not be supported in future\n"}
+[1.621280] (pug_app) StderrLine: {'line': b"        versions. Please use the underscore name 'script_dir' instead.\n"}
+[1.621371] (pug_app) StderrLine: {'line': b'\n'}
+[1.621507] (pug_app) StderrLine: {'line': b'        This deprecation is overdue, please update your project and remove deprecated\n'}
+[1.621600] (pug_app) StderrLine: {'line': b'        calls to avoid build errors in the future.\n'}
+[1.621685] (pug_app) StderrLine: {'line': b'\n'}
+[1.621768] (pug_app) StderrLine: {'line': b'        See https://setuptools.pypa.io/en/latest/userguide/declarative_config.html for details.\n'}
+[1.621851] (pug_app) StderrLine: {'line': b'        ********************************************************************************\n'}
+[1.621936] (pug_app) StderrLine: {'line': b'\n'}
+[1.622077] (pug_app) StderrLine: {'line': b'!!\n'}
+[1.622225] (pug_app) StderrLine: {'line': b'  opt = self.warn_dash_deprecation(opt, section)\n'}
+[1.702701] (-) TimerEvent: {}
+[1.802887] (-) TimerEvent: {}
+[1.874323] (pug_app) StdoutLine: {'line': b'running egg_info\n'}
+[1.902987] (-) TimerEvent: {}
+[1.912858] (pug_app) StdoutLine: {'line': b'writing ../../build/pug_app/pug_app.egg-info/PKG-INFO\n'}
+[1.914220] (pug_app) StdoutLine: {'line': b'writing dependency_links to ../../build/pug_app/pug_app.egg-info/dependency_links.txt\n'}
+[1.914479] (pug_app) StdoutLine: {'line': b'writing entry points to ../../build/pug_app/pug_app.egg-info/entry_points.txt\n'}
+[1.914640] (pug_app) StdoutLine: {'line': b'writing requirements to ../../build/pug_app/pug_app.egg-info/requires.txt\n'}
+[1.914811] (pug_app) StdoutLine: {'line': b'writing top-level names to ../../build/pug_app/pug_app.egg-info/top_level.txt\n'}
+[1.984350] (pug_app) StdoutLine: {'line': b"reading manifest file '../../build/pug_app/pug_app.egg-info/SOURCES.txt'\n"}
+[1.985610] (pug_app) StdoutLine: {'line': b"writing manifest file '../../build/pug_app/pug_app.egg-info/SOURCES.txt'\n"}
+[1.985889] (pug_app) StdoutLine: {'line': b'running build\n'}
+[1.986041] (pug_app) StdoutLine: {'line': b'running build_py\n'}
+[1.986838] (pug_app) StdoutLine: {'line': b'creating /home/laveesh/pug2_ws/build/pug_app/build\n'}
+[1.987008] (pug_app) StdoutLine: {'line': b'creating /home/laveesh/pug2_ws/build/pug_app/build/lib\n'}
+[1.987238] (pug_app) StdoutLine: {'line': b'creating /home/laveesh/pug2_ws/build/pug_app/build/lib/pug_app\n'}
+[1.987343] (pug_app) StdoutLine: {'line': b'copying pug_app/pug_gait_controller.py -> /home/laveesh/pug2_ws/build/pug_app/build/lib/pug_app\n'}
+[1.987443] (pug_app) StdoutLine: {'line': b'copying pug_app/__init__.py -> /home/laveesh/pug2_ws/build/pug_app/build/lib/pug_app\n'}
+[1.987567] (pug_app) StdoutLine: {'line': b'running install\n'}
+[1.998982] (pug_app) StdoutLine: {'line': b'running install_lib\n'}
+[2.003081] (-) TimerEvent: {}
+[2.040020] (pug_app) StdoutLine: {'line': b'creating /home/laveesh/pug2_ws/install/pug_app/lib/python3.12/site-packages/pug_app\n'}
+[2.040478] (pug_app) StdoutLine: {'line': b'copying /home/laveesh/pug2_ws/build/pug_app/build/lib/pug_app/pug_gait_controller.py -> /home/laveesh/pug2_ws/install/pug_app/lib/python3.12/site-packages/pug_app\n'}
+[2.040693] (pug_app) StdoutLine: {'line': b'copying /home/laveesh/pug2_ws/build/pug_app/build/lib/pug_app/__init__.py -> /home/laveesh/pug2_ws/install/pug_app/lib/python3.12/site-packages/pug_app\n'}
+[2.041878] (pug_app) StdoutLine: {'line': b'byte-compiling /home/laveesh/pug2_ws/install/pug_app/lib/python3.12/site-packages/pug_app/pug_gait_controller.py to pug_gait_controller.cpython-312.pyc\n'}
+[2.044626] (pug_app) StdoutLine: {'line': b'byte-compiling /home/laveesh/pug2_ws/install/pug_app/lib/python3.12/site-packages/pug_app/__init__.py to __init__.cpython-312.pyc\n'}
+[2.045000] (pug_app) StdoutLine: {'line': b'running install_data\n'}
+[2.045377] (pug_app) StdoutLine: {'line': b'running install_egg_info\n'}
+[2.081038] (pug_app) StdoutLine: {'line': b"removing '/home/laveesh/pug2_ws/install/pug_app/lib/python3.12/site-packages/pug_app-0.0.1-py3.12.egg-info' (and everything under it)\n"}
+[2.081451] (pug_app) StdoutLine: {'line': b'Copying ../../build/pug_app/pug_app.egg-info to /home/laveesh/pug2_ws/install/pug_app/lib/python3.12/site-packages/pug_app-0.0.1-py3.12.egg-info\n'}
+[2.082504] (pug_app) StdoutLine: {'line': b'running install_scripts\n'}
+[2.103207] (-) TimerEvent: {}
+[2.203389] (-) TimerEvent: {}
+[2.303533] (-) TimerEvent: {}
+[2.309243] (pug_app) StdoutLine: {'line': b'Installing pug_gait_controller script to /home/laveesh/pug2_ws/install/pug_app/lib/pug_app\n'}
+[2.309843] (pug_app) StdoutLine: {'line': b"writing list of installed files to '/home/laveesh/pug2_ws/build/pug_app/install.log'\n"}
+[2.354651] (pug_app) CommandEnded: {'returncode': 0}
+[2.370360] (pug_app) JobEnded: {'identifier': 'pug_app', 'rc': 0}
+[2.371231] (-) EventReactorShutdown: {}

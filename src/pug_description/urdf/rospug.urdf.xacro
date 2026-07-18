@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="pug" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="joint_effort" value="6.0"/>
+  <xacro:property name="joint_velocity" value="0.524"/>
+
+  <xacro:include filename="$(find pug_description)/urdf/pug.gazebo.xacro"/>
+
+  <material name="black"><color rgba="0.1 0.1 0.1 1.0"/></material>
+  <material name="blue"><color rgba="0.0 0.0 0.8 1.0"/></material>
+  <material name="green"><color rgba="0.4 0.9 0.4 1.0"/></material>
+  <material name="gray"><color rgba="0.7 0.7 0.7 1.0"/></material>
+  <material name="darkgray"><color rgba="0.3 0.3 0.3 1.0"/></material>
+  <material name="red"><color rgba="0.8 0.0 0.0 1.0"/></material>
+  <material name="white"><color rgba="1.0 1.0 1.0 1.0"/></material>
+  <material name="yellow"><color rgba="0.8 0.8 0.0 1.0"/></material>
+
+  <link name="base_footprint">
+    <visual>
+      <geometry><box size="0.001 0.001 0.001"/></geometry>
+    </visual>
+  </link>
+
+  <joint name="base2footprint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.10947" rpy="0 0 0"/>
+  </joint>
+
+  <link name="imu_link"/>
+  <joint name="imu2footprint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 0.10947" rpy="0 0 1.57"/>
+  </joint>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.001074 0.000011 0.042008" rpy="0 0 0"/>
+      <mass value="0.245368"/>
+      <inertia ixx="0.000183" ixy="0.000000" ixz="0.000009" iyy="0.000520" iyz="0.000000" izz="0.000588"/>
+    </inertial>
+    <visual>
+      <geometry><mesh filename="package://pug_description/meshes/base_link.STL"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="package://pug_description/meshes/base_link.STL"/></geometry>
+    </collision>
+  </link>
+
+  <link name="lidar_link">
+    <visual>
+      <geometry><mesh filename="package://pug_description/meshes/lidy_Link.STL"/></geometry>
+      <material name="black"/>
+    </visual>
+
+  </link>
+  <joint name="lidy" type="fixed">
+    <origin xyz="0.098505 0.000031 0.095408" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+  </joint>
+
+  <!-- ===================== LEFT FRONT LEG ===================== -->
+
+  <link name="joint_Link_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual><geometry><mesh filename="package://pug_description/meshes/joint_Link_2.STL"/></geometry><material name="black"/></visual>
+    <collision><geometry><mesh filename="package://pug_description/meshes/joint_Link_2.STL"/></geometry></collision>
+  </link>
+  <joint name="lf_joint" type="revolute">
+    <origin xyz="0.078609 0.024279 0.019551" rpy="1.5709 0.010048 1.577"/>
+    <parent link="base_link"/><child link="joint_Link_2"/><axis xyz="-0.006171 0 0.99998"/>
+    <limit lower="-2" upper="2" effort="${joint_effort}" velocity="2"/>
+  </joint>
+
+  <link name="thigh_Link_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual><geometry><mesh filename="package://pug_description/meshes/thigh_Link_2.STL"/></geometry><material name="black"/></visual>
+    <collision><geometry><mesh filename="package://pug_description/meshes/thigh_Link_2.STL"/></geometry></collision>
+  </link>
+  <joint name="lf_thigh" type="revolute">
+    <origin xyz="0.050886 0.000356 0.000314" rpy="-1.5621 0.78534 -1.5576"/>
+    <parent link="joint_Link_2"/><child link="thigh_Link_2"/><axis xyz="0 0 1"/>
+    <limit lower="-2" upper="2" effort="${joint_effort}" velocity="2"/>
+  </joint>
+
+  <link name="calf_Link_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual><geometry><mesh filename="package://pug_description/meshes/calf_Link_2.STL"/></geometry><material name="black"/></visual>
+    <collision><geometry><mesh filename="package://pug_description/meshes/calf_Link_2.STL"/></geometry></collision>
+  </link>
+  <joint name="lf_calf" type="revolute">
+    <origin xyz="0.083 0 0" rpy="-0.000014 0 3.1416"/>
+    <parent link="thigh_Link_2"/><child link="calf_Link_2"/><axis xyz="-0.000014 0 1"/>
+    <limit lower="-2" upper="2" effort="${joint_effort}" velocity="2"/>
+  </joint>
+
+  <!-- ===================== LEFT BACK LEG ===================== -->
+
+  <link name="joint_Link_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual><geometry><mesh filename="package://pug_description/meshes/joint_Link_4.STL"/></geometry><material name="black"/></visual>
+    <collision><geometry><mesh filename="package://pug_description/meshes/joint_Link_4.STL"/></geometry></collision>
+  </link>
+  <joint name="lb_joint" type="revolute">
+    <origin xyz="-0.099775 0.024279 0.019551" rpy="1.5708 0.002905 1.5708"/>
+    <parent link="base_link"/><child link="joint_Link_4"/><axis xyz="0 0 1"/>
+    <limit lower="-2" upper="2" effort="${joint_effort}" velocity="2"/>
+  </joint>
+
+  <link name="thigh_Link_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual><geometry><mesh filename="package://pug_description/meshes/thigh_Link_4.STL"/></geometry><material name="black"/></visual>
+    <collision><geometry><mesh filename="package://pug_description/meshes/thigh_Link_4.STL"/></geometry></collision>
+  </link>
+  <joint name="lb_thigh" type="revolute">
+    <origin xyz="0.050901 0.000447 0" rpy="-1.570756 0.785398 -1.562013"/>
+    <parent link="joint_Link_4"/><child link="thigh_Link_4"/><axis xyz="0 0.00004 1"/>
+    <limit lower="-2" upper="2" effort="${joint_effort}" velocity="2"/>
+  </joint>
+
+  <link name="calf_Link_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual><geometry><mesh filename="package://pug_description/meshes/calf_Link_4.STL"/></geometry><material name="black"/></visual>
+    <collision><geometry><mesh filename="package://pug_description/meshes/calf_Link_4.STL"/></geometry></collision>
+  </link>
+  <joint name="lb_calf" type="revolute">
+    <origin xyz="0.083 0 0" rpy="0 0 -3.14159"/>
+    <parent link="thigh_Link_4"/><child link="calf_Link_4"/><axis xyz="0 0 1"/>
+    <limit lower="-2" upper="2" effort="${joint_effort}" velocity="2"/>
+  </joint>
+
+  <!-- ===================== RIGHT FRONT LEG ===================== -->
+
+  <link name="joint_Link_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual><geometry><mesh filename="package://pug_description/meshes/joint_Link_1.STL"/></geometry><material name="black"/></visual>
+    <collision><geometry><mesh filename="package://pug_description/meshes/joint_Link_1.STL"/></geometry></collision>
+  </link>
+  <joint name="rf_joint" type="revolute">
+    <origin xyz="0.078609 -0.024287 0.019551" rpy="1.5708 -0.001849 -1.5708"/>
+    <parent link="base_link"/><child link="joint_Link_1"/><axis xyz="0 0 1"/>
+    <limit lower="-2" upper="2" effort="${joint_effort}" velocity="2"/>
+  </joint>
+
+  <link name="thigh_Link_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual><geometry><mesh filename="package://pug_description/meshes/thigh_Link_1.STL"/></geometry><material name="black"/></visual>
+    <collision><geometry><mesh filename="package://pug_description/meshes/thigh_Link_1.STL"/></geometry></collision>
+  </link>
+  <joint name="rf_thigh" type="revolute">
+    <origin xyz="0.050888 0 0" rpy="-1.57081 -0.78539 -1.57078"/>
+    <parent link="joint_Link_1"/><child link="thigh_Link_1"/><axis xyz="0 0 1"/>
+    <limit lower="-2" upper="2" effort="${joint_effort}" velocity="2"/>
+  </joint>
+
+  <link name="calf_Link_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual><geometry><mesh filename="package://pug_description/meshes/calf_Link_1.STL"/></geometry><material name="black"/></visual>
+    <collision><geometry><mesh filename="package://pug_description/meshes/calf_Link_1.STL"/></geometry></collision>
+  </link>
+  <joint name="rf_calf" type="revolute">
+    <origin xyz="0.083 0 0" rpy="0.000014 0 1.5708"/>
+    <parent link="thigh_Link_1"/><child link="calf_Link_1"/><axis xyz="0 0 1"/>
+    <limit lower="-2" upper="2" effort="${joint_effort}" velocity="2"/>
+  </joint>
+
+  <!-- ===================== RIGHT BACK LEG ===================== -->
+
+  <link name="joint_Link_3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual><geometry><mesh filename="package://pug_description/meshes/joint_Link_3.STL"/></geometry><material name="black"/></visual>
+    <collision><geometry><mesh filename="package://pug_description/meshes/joint_Link_3.STL"/></geometry></collision>
+  </link>
+  <joint name="rb_joint" type="revolute">
+    <origin xyz="-0.099775 -0.024287 0.019551" rpy="1.5708 0.001446 -1.5708"/>
+    <parent link="base_link"/><child link="joint_Link_3"/><axis xyz="0 0 1"/>
+    <limit lower="-2" upper="2" effort="${joint_effort}" velocity="2"/>
+  </joint>
+
+  <link name="thigh_Link_3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual><geometry><mesh filename="package://pug_description/meshes/thigh_Link_3.STL"/></geometry><material name="black"/></visual>
+    <collision><geometry><mesh filename="package://pug_description/meshes/thigh_Link_3.STL"/></geometry></collision>
+  </link>
+  <joint name="rb_thigh" type="revolute">
+    <origin xyz="0.050902 0.000358 0" rpy="-1.5708 -0.79412 -1.5638"/>
+    <parent link="joint_Link_3"/><child link="thigh_Link_3"/><axis xyz="0 0 1"/>
+    <limit lower="-2" upper="2" effort="${joint_effort}" velocity="2"/>
+  </joint>
+
+  <link name="calf_Link_3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual><geometry><mesh filename="package://pug_description/meshes/calf_Link_3.STL"/></geometry><material name="black"/></visual>
+    <collision><geometry><mesh filename="package://pug_description/meshes/calf_Link_3.STL"/></geometry></collision>
+  </link>
+  <joint name="rb_calf" type="revolute">
+    <origin xyz="0.082997 0.000724 0" rpy="0 0 1.5795"/>
+    <parent link="thigh_Link_3"/><child link="calf_Link_3"/><axis xyz="0 0 1"/>
+    <limit lower="-2" upper="2" effort="${joint_effort}" velocity="2"/>
+  </joint>
+
+  
+  
+
+</robot>

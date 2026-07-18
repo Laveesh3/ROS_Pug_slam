@@ -1,0 +1,39 @@
+[1.850s] Invoking command in '/home/laveesh/pug2_ws/build/pug_app': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/laveesh/pug2_ws/build/pug_app/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/laveesh/pug2_ws/install/pug_app/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/laveesh/pug2_ws/build/pug_app/build --no-deps symlink_data
+[2.056s] /usr/lib/python3/dist-packages/setuptools/dist.py:744: SetuptoolsDeprecationWarning: Invalid dash-separated options
+[2.057s] !!
+[2.057s] 
+[2.057s]         ********************************************************************************
+[2.057s]         Usage of dash-separated 'script-dir' will not be supported in future
+[2.057s]         versions. Please use the underscore name 'script_dir' instead.
+[2.057s] 
+[2.058s]         This deprecation is overdue, please update your project and remove deprecated
+[2.058s]         calls to avoid build errors in the future.
+[2.058s] 
+[2.058s]         See https://setuptools.pypa.io/en/latest/userguide/declarative_config.html for details.
+[2.058s]         ********************************************************************************
+[2.058s] 
+[2.059s] !!
+[2.059s]   opt = self.warn_dash_deprecation(opt, section)
+[2.372s] running develop
+[2.751s] running egg_info
+[2.751s] creating pug_app.egg-info
+[2.790s] writing pug_app.egg-info/PKG-INFO
+[2.790s] writing dependency_links to pug_app.egg-info/dependency_links.txt
+[2.790s] writing entry points to pug_app.egg-info/entry_points.txt
+[2.790s] writing requirements to pug_app.egg-info/requires.txt
+[2.791s] writing top-level names to pug_app.egg-info/top_level.txt
+[2.792s] writing manifest file 'pug_app.egg-info/SOURCES.txt'
+[2.830s] reading manifest file 'pug_app.egg-info/SOURCES.txt'
+[2.831s] writing manifest file 'pug_app.egg-info/SOURCES.txt'
+[2.870s] running build_ext
+[2.902s] Creating /home/laveesh/pug2_ws/install/pug_app/lib/python3.12/site-packages/pug-app.egg-link (link to .)
+[2.903s] Installing pug_gait_controller script to /home/laveesh/pug2_ws/install/pug_app/lib/pug_app
+[2.903s] 
+[2.903s] Installed /home/laveesh/pug2_ws/build/pug_app
+[2.903s] running symlink_data
+[2.904s] creating /home/laveesh/pug2_ws/install/pug_app/share/ament_index
+[2.904s] creating /home/laveesh/pug2_ws/install/pug_app/share/ament_index/resource_index
+[2.904s] creating /home/laveesh/pug2_ws/install/pug_app/share/ament_index/resource_index/packages
+[2.904s] symbolically linking /home/laveesh/pug2_ws/build/pug_app/resource/pug_app -> /home/laveesh/pug2_ws/install/pug_app/share/ament_index/resource_index/packages
+[2.904s] symbolically linking /home/laveesh/pug2_ws/build/pug_app/package.xml -> /home/laveesh/pug2_ws/install/pug_app/share/pug_app
+[2.948s] Invoked command in '/home/laveesh/pug2_ws/build/pug_app' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/laveesh/pug2_ws/build/pug_app/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/laveesh/pug2_ws/install/pug_app/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/laveesh/pug2_ws/build/pug_app/build --no-deps symlink_data

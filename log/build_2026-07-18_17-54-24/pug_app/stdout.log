@@ -1,0 +1,17 @@
+running egg_info
+writing ../../build/pug_app/pug_app.egg-info/PKG-INFO
+writing dependency_links to ../../build/pug_app/pug_app.egg-info/dependency_links.txt
+writing entry points to ../../build/pug_app/pug_app.egg-info/entry_points.txt
+writing requirements to ../../build/pug_app/pug_app.egg-info/requires.txt
+writing top-level names to ../../build/pug_app/pug_app.egg-info/top_level.txt
+reading manifest file '../../build/pug_app/pug_app.egg-info/SOURCES.txt'
+writing manifest file '../../build/pug_app/pug_app.egg-info/SOURCES.txt'
+running build
+running install
+running install_data
+running install_egg_info
+removing '/home/laveesh/pug2_ws/install/pug_app/lib/python3.12/site-packages/pug_app-0.0.1-py3.12.egg-info' (and everything under it)
+Copying ../../build/pug_app/pug_app.egg-info to /home/laveesh/pug2_ws/install/pug_app/lib/python3.12/site-packages/pug_app-0.0.1-py3.12.egg-info
+running install_scripts
+Installing pug_gait_controller script to /home/laveesh/pug2_ws/install/pug_app/lib/pug_app
+writing list of installed files to '/home/laveesh/pug2_ws/build/pug_app/install.log'

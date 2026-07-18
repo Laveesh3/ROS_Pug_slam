@@ -1,0 +1,7 @@
+Metadata-Version: 2.1
+Name: pug-app
+Version: 0.0.1
+Summary: Gait controller application for the pug quadruped
+Maintainer: laveesh
+Maintainer-email: laveesh@todo.todo
+License: Apache-2.0

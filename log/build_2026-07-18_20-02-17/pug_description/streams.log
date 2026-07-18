@@ -1,0 +1,80 @@
+[0.210s] Invoking command in '/home/laveesh/pug2_ws/build/pug_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/laveesh/pug2_ws/install/pug_app:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/laveesh/pug2_ws/src/pug_description -DCMAKE_INSTALL_PREFIX=/home/laveesh/pug2_ws/install/pug_description
+[0.225s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.436s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.451s] -- Found controller_manager: 4.45.2 (/opt/ros/jazzy/share/controller_manager/cmake)
+[0.502s] -- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.519s] -- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.540s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.560s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.633s] -- Found rmw_implementation_cmake: 7.3.3 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.635s] -- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.710s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.793s] CMake Deprecation Warning at /opt/ros/jazzy/share/tl_expected/cmake/tl_expectedConfig.cmake:37 (message):
+[0.794s]   Package 'tl_expected' is deprecated (This package will be removed in ROS 2
+[0.794s]   Lyrical Luth.
+[0.794s] 
+[0.794s]         Use tl/expected.hpp from libexpected-dev,
+[0.794s]         or rcpputils/tl_expected/expected.hpp if the system header is not available)
+[0.794s] Call Stack (most recent call first):
+[0.794s]   /opt/ros/jazzy/share/parameter_traits/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)
+[0.794s]   /opt/ros/jazzy/share/parameter_traits/cmake/parameter_traitsConfig.cmake:41 (include)
+[0.794s]   /opt/ros/jazzy/share/controller_manager/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)
+[0.794s]   /opt/ros/jazzy/share/controller_manager/cmake/controller_managerConfig.cmake:41 (include)
+[0.794s]   CMakeLists.txt:5 (find_package)
+[0.794s] 
+[0.794s] 
+[1.153s] -- Found joint_state_broadcaster: 4.40.1 (/opt/ros/jazzy/share/joint_state_broadcaster/cmake)
+[1.170s] -- Found effort_controllers: 4.40.1 (/opt/ros/jazzy/share/effort_controllers/cmake)
+[1.190s] -- Found ros_gz_sim: 1.0.22 (/opt/ros/jazzy/share/ros_gz_sim/cmake)
+[1.271s] -- Found gz_ros2_control: 1.2.19 (/opt/ros/jazzy/share/gz_ros2_control/cmake)
+[1.277s] -- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[1.383s] -- Added test 'copyright' to check source files copyright and LICENSE
+[1.388s] -- Added test 'lint_cmake' to check CMake code style
+[1.390s] -- Added test 'xmllint' to check XML markup files
+[1.392s] -- Configuring done (1.2s)
+[1.404s] -- Generating done (0.0s)
+[1.408s] -- Build files have been written to: /home/laveesh/pug2_ws/build/pug_description
+[1.419s] Invoked command in '/home/laveesh/pug2_ws/build/pug_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/laveesh/pug2_ws/install/pug_app:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/laveesh/pug2_ws/src/pug_description -DCMAKE_INSTALL_PREFIX=/home/laveesh/pug2_ws/install/pug_description
+[1.420s] Invoking command in '/home/laveesh/pug2_ws/build/pug_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/laveesh/pug2_ws/install/pug_app:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/laveesh/pug2_ws/build/pug_description -- -j8 -l8
+[1.457s] Invoked command in '/home/laveesh/pug2_ws/build/pug_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/laveesh/pug2_ws/install/pug_app:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/laveesh/pug2_ws/build/pug_description -- -j8 -l8
+[1.466s] Invoking command in '/home/laveesh/pug2_ws/build/pug_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/laveesh/pug2_ws/install/pug_app:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/laveesh/pug2_ws/build/pug_description
+[1.472s] -- Install configuration: ""
+[1.472s] -- Execute custom install script
+[1.472s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/launch/pug.launch.xml
+[1.473s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/urdf/pug.gazebo.xacro
+[1.473s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/urdf/rospug.urdf.xacro
+[1.473s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/base_link.STL
+[1.473s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/calf_Link_1.STL
+[1.473s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/calf_Link_2.STL
+[1.473s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/calf_Link_3.STL
+[1.473s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/calf_Link_4.STL
+[1.474s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/joint_Link_1.STL
+[1.474s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/joint_Link_2.STL
+[1.474s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/joint_Link_3.STL
+[1.474s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/joint_Link_4.STL
+[1.474s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/lidy_Link.STL
+[1.474s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/thigh_Link_1.STL
+[1.476s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/thigh_Link_2.STL
+[1.476s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/thigh_Link_3.STL
+[1.476s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/thigh_Link_4.STL
+[1.476s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/config/gazebo_control.yaml
+[1.476s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/config/joint_names_pug_description.yaml
+[1.476s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/config/slam_params.yaml
+[1.477s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/rviz/pug.rviz
+[1.477s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/worlds/warehouse_world.sdf
+[1.477s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/ament_index/resource_index/package_run_dependencies/pug_description
+[1.477s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/ament_index/resource_index/parent_prefix_path/pug_description
+[1.477s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/environment/ament_prefix_path.sh
+[1.477s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/environment/ament_prefix_path.dsv
+[1.477s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/environment/path.sh
+[1.477s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/environment/path.dsv
+[1.477s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/local_setup.bash
+[1.478s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/local_setup.sh
+[1.478s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/local_setup.zsh
+[1.478s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/local_setup.dsv
+[1.478s] -- Symlinking: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/package.dsv
+[1.484s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/ament_index/resource_index/packages/pug_description
+[1.484s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/cmake/pug_descriptionConfig.cmake
+[1.484s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/cmake/pug_descriptionConfig-version.cmake
+[1.485s] -- Up-to-date symlink: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/package.xml
+[1.486s] Invoked command in '/home/laveesh/pug2_ws/build/pug_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/laveesh/pug2_ws/install/pug_app:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/laveesh/pug2_ws/build/pug_description

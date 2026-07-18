@@ -1,0 +1,1 @@
+/home/laveesh/pug2_ws/build/pug_description/ament_cmake_core/pug_descriptionConfig-version.cmake

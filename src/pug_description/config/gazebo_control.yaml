@@ -1,0 +1,24 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    joint_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+joint_position_controller:
+  ros__parameters:
+    joints:
+      - lf_joint
+      - lf_thigh
+      - lf_calf
+      - lb_joint
+      - lb_thigh
+      - lb_calf
+      - rf_joint
+      - rf_thigh
+      - rf_calf
+      - rb_joint
+      - rb_thigh
+      - rb_calf
+    interface_name: position

@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ===================== ros2_control / gz_ros2_control plugin ===================== -->
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find pug_description)/config/gazebo_control.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <xacro:macro name="add_joint_interface" params="joint_name">
+      <joint name="${joint_name}">
+        <command_interface name="position">
+          <param name="p">30.0</param>
+          <param name="i">0.0</param>
+          <param name="d">1.0</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+        <state_interface name="effort"/>
+      </joint>
+    </xacro:macro>
+
+    <xacro:add_joint_interface joint_name="lf_joint"/>
+    <xacro:add_joint_interface joint_name="lf_thigh"/>
+    <xacro:add_joint_interface joint_name="lf_calf"/>
+    <xacro:add_joint_interface joint_name="lb_joint"/>
+    <xacro:add_joint_interface joint_name="lb_thigh"/>
+    <xacro:add_joint_interface joint_name="lb_calf"/>
+    <xacro:add_joint_interface joint_name="rf_joint"/>
+    <xacro:add_joint_interface joint_name="rf_thigh"/>
+    <xacro:add_joint_interface joint_name="rf_calf"/>
+    <xacro:add_joint_interface joint_name="rb_joint"/>
+    <xacro:add_joint_interface joint_name="rb_thigh"/>
+    <xacro:add_joint_interface joint_name="rb_calf"/>
+  </ros2_control>
+
+  <!-- ===================== Materials ===================== -->
+  <gazebo reference="base_link">
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <!-- ===================== LIDAR sensor ===================== -->
+  <!-- type MUST be "ray", not "gpu_lidar" -->
+  <gazebo reference="lidar_link">
+    <sensor name="lidar_sensor" type="gpu_lidar">
+      <pose>0 0 0.03 0 0 0</pose>
+      <topic>scan</topic>
+      <update_rate>10</update_rate>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.12</min>
+          <max>10.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </lidar>
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+    </sensor>
+  </gazebo>
+
+  <!-- ===================== IMU sensor ===================== -->
+  <gazebo reference="imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <topic>imu</topic>
+      <update_rate>100</update_rate>
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+    </sensor>
+  </gazebo>
+  <!-- ===================== Odometry publisher ===================== -->
+  <gazebo>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_topic>/model/pug/odometry</odom_topic>
+      <tf_topic>/model/pug/pose</tf_topic>
+    </plugin>
+  </gazebo>
+
+</robot>

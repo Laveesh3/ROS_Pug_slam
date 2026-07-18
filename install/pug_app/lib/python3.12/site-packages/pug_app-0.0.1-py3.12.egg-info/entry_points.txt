@@ -1,0 +1,2 @@
+[console_scripts]
+pug_gait_controller = pug_app.pug_gait_controller:main

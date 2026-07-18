@@ -1,0 +1,69 @@
+<launch>
+  <let name="urdf_file" value="$(find-pkg-share pug_description)/urdf/rospug.urdf.xacro"/>
+  <let name="robot_description_content" value="$(command 'xacro $(var urdf_file)')"/>
+  <set_env name="GZ_SIM_RESOURCE_PATH" value="$(find-pkg-share pug_description)/.."/>
+
+  <!-- World file argument: defaults to warehouse_world.sdf, override with world:=<name>.sdf -->
+  <arg name="world" default="warehouse_world.sdf"/>
+
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher">
+    <param name="robot_description" value="$(var robot_description_content)"/>
+    <param name="use_sim_time" value="true"/>
+  </node>
+
+  <!-- ====== Flush any stale /tf cache from a previous session ====== -->
+  <!-- This stops the ROS2 daemon (which holds cached /tf_static data)  -->
+  <!-- so TF_OLD_DATA warnings don't flood on restart.                  -->
+  <executable cmd="bash -c 'ros2 daemon stop; sleep 1; ros2 daemon start'" output="screen"/>
+
+  <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
+    <arg name="gz_args" value="-r $(find-pkg-share pug_description)/worlds/$(var world)"/>
+  </include>
+
+  <node pkg="ros_gz_sim" exec="create" name="spawn_pug"
+        args="-topic /robot_description -name pug"/>
+
+  <!-- Bridges Gazebo Transport topics to ROS 2. /scan and /imu added here so the
+       lidar_sensor and imu_sensor defined in pug.gazebo.xacro become real ROS 2
+       topics instead of staying internal to Gazebo. -->
+  <node pkg="ros_gz_bridge" exec="parameter_bridge" name="bridge"
+        args="/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock
+              /joint_states@sensor_msgs/msg/JointState[gz.msgs.Model
+              /scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan
+              /imu@sensor_msgs/msg/Imu[gz.msgs.IMU
+              /model/pug/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry
+              /model/pug/pose@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V">
+    <remap from="/model/pug/odometry" to="/odom"/>
+    <remap from="/model/pug/pose" to="/tf"/>
+  </node>
+
+  <node pkg="controller_manager" exec="spawner" name="joint_state_broadcaster_spawner"
+        args="joint_state_broadcaster
+              --controller-manager /controller_manager
+              --controller-manager-timeout 30
+              --param-file $(find-pkg-share pug_description)/config/gazebo_control.yaml"/>
+
+  <node pkg="controller_manager" exec="spawner" name="controller_spawner"
+        args="joint_position_controller
+              --controller-manager /controller_manager
+              --controller-manager-timeout 30
+              --param-file $(find-pkg-share pug_description)/config/gazebo_control.yaml"/>
+
+  <!-- Starts publishing a neutral (zero) command the moment it comes up, so the
+       joint_position_controller is never left with an uninitialized target
+       (which is what causes the robot to sag/tilt before any command arrives). -->
+  <node pkg="pug_app" exec="pug_gait_controller" name="pug_gait_controller"/>
+
+  <!-- Gazebo publishes the LIDAR scan with frame_id 'pug/base_footprint/lidar_sensor'.
+       This static TF makes that frame an alias of lidar_link so slam_toolbox can
+       look up the sensor position in the TF tree and produce the map→odom transform. -->
+  <node pkg="tf2_ros" exec="static_transform_publisher" name="lidar_frame_bridge"
+        args="0 0 0 0 0 0 lidar_link pug/base_footprint/lidar_sensor"/>
+
+  <include file="$(find-pkg-share slam_toolbox)/launch/online_async_launch.py">
+    <arg name="use_sim_time" value="true"/>
+    <arg name="slam_params_file" value="$(find-pkg-share pug_description)/config/slam_params.yaml"/>
+  </include>
+
+  <node pkg="rviz2" exec="rviz2" name="rviz2" args="-d $(find-pkg-share pug_description)/rviz/pug.rviz"/>
+</launch>

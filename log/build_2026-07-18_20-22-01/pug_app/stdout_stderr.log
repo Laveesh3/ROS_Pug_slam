@@ -1,0 +1,32 @@
+/usr/lib/python3/dist-packages/setuptools/dist.py:744: SetuptoolsDeprecationWarning: Invalid dash-separated options
+!!
+
+        ********************************************************************************
+        Usage of dash-separated 'script-dir' will not be supported in future
+        versions. Please use the underscore name 'script_dir' instead.
+
+        This deprecation is overdue, please update your project and remove deprecated
+        calls to avoid build errors in the future.
+
+        See https://setuptools.pypa.io/en/latest/userguide/declarative_config.html for details.
+        ********************************************************************************
+
+!!
+  opt = self.warn_dash_deprecation(opt, section)
+running develop
+running egg_info
+writing pug_app.egg-info/PKG-INFO
+writing dependency_links to pug_app.egg-info/dependency_links.txt
+writing entry points to pug_app.egg-info/entry_points.txt
+writing requirements to pug_app.egg-info/requires.txt
+writing top-level names to pug_app.egg-info/top_level.txt
+reading manifest file 'pug_app.egg-info/SOURCES.txt'
+writing manifest file 'pug_app.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/laveesh/pug2_ws/install/pug_app/lib/python3.12/site-packages/pug-app.egg-link (link to .)
+Installing pug_gait_controller script to /home/laveesh/pug2_ws/install/pug_app/lib/pug_app
+
+Installed /home/laveesh/pug2_ws/build/pug_app
+running symlink_data
+symbolically linking /home/laveesh/pug2_ws/build/pug_app/resource/pug_app -> /home/laveesh/pug2_ws/install/pug_app/share/ament_index/resource_index/packages
+symbolically linking /home/laveesh/pug2_ws/build/pug_app/package.xml -> /home/laveesh/pug2_ws/install/pug_app/share/pug_app

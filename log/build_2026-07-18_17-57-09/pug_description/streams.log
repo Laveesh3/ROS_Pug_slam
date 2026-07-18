@@ -1,0 +1,52 @@
+[0.306s] Invoking command in '/home/laveesh/pug2_ws/build/pug_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/laveesh/ros2_ws/install/pug_app:/home/laveesh/ros2_ws/install/my_py_pkg:/home/laveesh/pug2_ws/install/pug_app:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/laveesh/pug2_ws/build/pug_description -- -j8 -l8
+[0.320s] gmake: Warning: File 'Makefile' has modification time 18199 s in the future
+[0.348s] gmake[1]: Warning: File 'CMakeFiles/Makefile2' has modification time 18199 s in the future
+[0.348s] gmake[1]: warning:  Clock skew detected.  Your build may be incomplete.
+[0.357s] gmake: warning:  Clock skew detected.  Your build may be incomplete.
+[0.359s] Invoked command in '/home/laveesh/pug2_ws/build/pug_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/laveesh/ros2_ws/install/pug_app:/home/laveesh/ros2_ws/install/my_py_pkg:/home/laveesh/pug2_ws/install/pug_app:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/laveesh/pug2_ws/build/pug_description -- -j8 -l8
+[0.371s] Invoking command in '/home/laveesh/pug2_ws/build/pug_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/laveesh/ros2_ws/install/pug_app:/home/laveesh/ros2_ws/install/my_py_pkg:/home/laveesh/pug2_ws/install/pug_app:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/laveesh/pug2_ws/build/pug_description
+[0.384s] -- Install configuration: ""
+[0.384s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/launch
+[0.384s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/launch/pug.launch.xml
+[0.384s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/urdf
+[0.385s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/urdf/pug.gazebo.xacro
+[0.385s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/urdf/rospug.urdf.xacro
+[0.385s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes
+[0.385s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/thigh_Link_4.STL
+[0.385s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/calf_Link_1.STL
+[0.386s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/joint_Link_1.STL
+[0.386s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/lidy_Link.STL
+[0.386s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/calf_Link_2.STL
+[0.386s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/base_link.STL
+[0.386s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/joint_Link_4.STL
+[0.386s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/calf_Link_4.STL
+[0.386s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/thigh_Link_2.STL
+[0.387s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/thigh_Link_1.STL
+[0.387s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/calf_Link_3.STL
+[0.387s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/joint_Link_2.STL
+[0.387s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/joint_Link_3.STL
+[0.387s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/meshes/thigh_Link_3.STL
+[0.387s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/config
+[0.387s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/config/slam_params.yaml
+[0.387s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/config/gazebo_control.yaml
+[0.387s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/config/joint_names_pug_description.yaml
+[0.388s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/rviz
+[0.388s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/rviz/pug.rviz
+[0.388s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/worlds
+[0.388s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/worlds/warehouse_world.sdf
+[0.388s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/ament_index/resource_index/package_run_dependencies/pug_description
+[0.388s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/ament_index/resource_index/parent_prefix_path/pug_description
+[0.388s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/environment/ament_prefix_path.sh
+[0.388s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/environment/ament_prefix_path.dsv
+[0.389s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/environment/path.sh
+[0.389s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/environment/path.dsv
+[0.389s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/local_setup.bash
+[0.389s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/local_setup.sh
+[0.389s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/local_setup.zsh
+[0.389s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/local_setup.dsv
+[0.389s] -- Installing: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/package.dsv
+[0.390s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/ament_index/resource_index/packages/pug_description
+[0.390s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/cmake/pug_descriptionConfig.cmake
+[0.390s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/cmake/pug_descriptionConfig-version.cmake
+[0.390s] -- Up-to-date: /home/laveesh/pug2_ws/install/pug_description/share/pug_description/package.xml
+[0.391s] Invoked command in '/home/laveesh/pug2_ws/build/pug_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/laveesh/ros2_ws/install/pug_app:/home/laveesh/ros2_ws/install/my_py_pkg:/home/laveesh/pug2_ws/install/pug_app:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/laveesh/pug2_ws/build/pug_description
