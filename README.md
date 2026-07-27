@@ -30,8 +30,8 @@ A Python-based ROS 2 package containing the application logic for the Pug robot.
 Follow these commands to properly clone, install dependencies, and build the `pug2_ws` workspace from scratch:
 
 ```bash
-# 1. Source your ROS 2 installation (assuming Humble, change if using Iron/Foxy)
-source /opt/ros/humble/setup.bash
+# 1. Source your ROS 2 installation
+source /opt/ros/jazzy/setup.bash
 
 # 2. Clone the repository into a new workspace
 git clone https://github.com/kumar2026/ROSPug_SLAM.git ~/pug2_ws
