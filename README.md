@@ -80,17 +80,9 @@ You can specify a different Gazebo world using the `world` argument (e.g., `empt
 ros2 launch pug_description pug.launch.xml world:=empty.sdf
 ```
 
-### 2. Navigation Launch (`navigation.launch.xml`)
 
-This launch file brings up the full Nav2 (Navigation 2) stack. It requires a pre-saved map (like `my_map.yaml` provided in the workspace root). It will start the Map Server, AMCL (for localization), and Nav2 Planners/Controllers.
 
-**Command:**
-```bash
-ros2 launch pug_description navigation.launch.xml map:=/home/user/pug2_ws/my_map.yaml
-```
-*(Make sure to update the map path to match the absolute path on your system).*
-
-### 3. Running the Gait Controller Manually
+### 2. Running the Gait Controller Manually
 
 If you launch the robot without the gait controller or need to restart it, you can run the `pug_gait_controller` node manually from the `pug_app` package.
 
