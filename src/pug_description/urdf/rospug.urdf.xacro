@@ -31,7 +31,7 @@
   <joint name="imu2footprint" type="fixed">
     <parent link="base_footprint"/>
     <child link="imu_link"/>
-    <origin xyz="0 0 0.10947" rpy="0 0 1.57"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
   </joint>
 
   <link name="base_link">

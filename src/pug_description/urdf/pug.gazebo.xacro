@@ -15,9 +15,9 @@
     <xacro:macro name="add_joint_interface" params="joint_name">
       <joint name="${joint_name}">
         <command_interface name="position">
-          <param name="p">30.0</param>
+          <param name="p">15.0</param>
           <param name="i">0.0</param>
-          <param name="d">1.0</param>
+          <param name="d">0.5</param>
         </command_interface>
         <state_interface name="position"/>
         <state_interface name="velocity"/>
@@ -50,7 +50,7 @@
     <sensor name="lidar_sensor" type="gpu_lidar">
       <pose>0 0 0.03 0 0 0</pose>
       <topic>scan</topic>
-      <update_rate>10</update_rate>
+      <update_rate>20</update_rate>
       <lidar>
         <scan>
           <horizontal>
@@ -75,20 +75,11 @@
   <gazebo reference="imu_link">
     <sensor name="imu_sensor" type="imu">
       <topic>imu</topic>
-      <update_rate>100</update_rate>
+      <update_rate>400</update_rate>
       <always_on>true</always_on>
       <visualize>true</visualize>
     </sensor>
   </gazebo>
-  <!-- ===================== Odometry publisher ===================== -->
-  <gazebo>
-    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
-      <odom_frame>odom</odom_frame>
-      <robot_base_frame>base_footprint</robot_base_frame>
-      <odom_publish_frequency>50</odom_publish_frequency>
-      <odom_topic>/model/pug/odometry</odom_topic>
-      <tf_topic>/model/pug/pose</tf_topic>
-    </plugin>
-  </gazebo>
 
+  <!-- Odometry publisher removed as we don't need odom frame -->
 </robot>

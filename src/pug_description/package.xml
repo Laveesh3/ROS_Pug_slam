@@ -22,7 +22,7 @@
   <depend>joint_trajectory_controller</depend>
   <depend>effort_controllers</depend>
   <depend>forward_command_controller</depend>
-
+  <depend>cartographer_ros</depend>
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
 
