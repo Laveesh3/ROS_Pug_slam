@@ -7,7 +7,7 @@ ROSPug_SLAM is a ROS 2 workspace dedicated to the simulation, control, mapping, 
 - **Simulation:** Integration with Gazebo Simulator (`ros_gz_sim`).
 - **Control:** Actuation and joint control using `gz_ros2_control` and `joint_position_controller`.
 - **Gait Control:** Custom Python node for quadruped gait generation and control.
-- **Mapping (SLAM):** Launch setups for mapping environments using `slam_toolbox`.
+- **Mapping (SLAM):** Launch setups for mapping environments using Google Cartographer (`cartographer_ros`).
 
 ## Packages
 
@@ -17,7 +17,7 @@ The workspace contains two main packages:
 This package contains the robot description and simulation setup.
 - **urdf/**: Xacro and URDF files defining the visual, collision, and inertial properties of the robot.
 - **launch/**: Launch files to spawn the robot in Gazebo (`pug.launch.xml`).
-- **config/**: Configuration files for `ros2_control` and SLAM parameters.
+- **config/**: Configuration files for `ros2_control` and Cartographer SLAM parameters (`cartographer.lua`).
 - **rviz/**: RViz2 configuration files for visualizing the robot state.
 - **worlds/**: Gazebo world files for simulation environments (default: `warehouse_world.sdf`).
 
@@ -66,12 +66,6 @@ This is the primary launch file. It performs several actions at once:
 **Command:**
 ```bash
 ros2 launch pug_description pug.launch.xml
-```
-
-**Running with SLAM (Mapping):**
-You can also enable SLAM mapping (`slam_toolbox`) directly from this launch file by passing `slam:=true`.
-```bash
-ros2 launch pug_description pug.launch.xml slam:=true
 ```
 
 **Changing the World:**
