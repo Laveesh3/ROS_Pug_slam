@@ -50,7 +50,9 @@
   <!-- Starts publishing a neutral (zero) command the moment it comes up, so the
        joint_position_controller is never left with an uninitialized target
        (which is what causes the robot to sag/tilt before any command arrives). -->
-  <node pkg="pug_app" exec="pug_gait_controller" name="pug_gait_controller"/>
+  <node pkg="pug_app" exec="pug_gait_controller" name="pug_gait_controller">
+    <param name="use_sim_time" value="true"/>
+  </node>
 
   <!-- TF bridges for sensors to resolve their frames in Cartographer -->
   <node pkg="tf2_ros" exec="static_transform_publisher" name="lidar_frame_bridge"

@@ -39,9 +39,30 @@
     <xacro:add_joint_interface joint_name="rb_calf"/>
   </ros2_control>
 
-  <!-- ===================== Materials ===================== -->
+  <!-- ===================== Materials & Friction ===================== -->
   <gazebo reference="base_link">
     <material>Gazebo/Black</material>
+  </gazebo>
+  
+  <gazebo reference="calf_Link_1">
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+  <gazebo reference="calf_Link_2">
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+  <gazebo reference="calf_Link_3">
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+  <gazebo reference="calf_Link_4">
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+    <minDepth>0.001</minDepth>
   </gazebo>
 
   <!-- ===================== LIDAR sensor ===================== -->
@@ -75,7 +96,7 @@
   <gazebo reference="imu_link">
     <sensor name="imu_sensor" type="imu">
       <topic>imu</topic>
-      <update_rate>400</update_rate>
+      <update_rate>100</update_rate>
       <always_on>true</always_on>
       <visualize>true</visualize>
     </sensor>

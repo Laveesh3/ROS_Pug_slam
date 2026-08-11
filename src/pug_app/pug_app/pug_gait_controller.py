@@ -115,6 +115,7 @@ class PugGaitController(Node):
         self.vy = 0.0
         self.wz = 0.0
         self.gait_phase = 0.0
+        self.last_cmd_time = self.get_clock().now()
 
         # ---- ROS interfaces ----------------------------------------------
         self.cmd_sub = self.create_subscription(
@@ -133,8 +134,15 @@ class PugGaitController(Node):
         self.vx = msg.linear.x
         self.vy = msg.linear.y
         self.wz = msg.angular.z
+        self.last_cmd_time = self.get_clock().now()
 
     def update(self):
+        # Safety timeout: disabled per user request so robot keeps walking
+        # if (self.get_clock().now() - self.last_cmd_time).nanoseconds > 500_000_000:
+        #     self.vx = 0.0
+        #     self.vy = 0.0
+        #     self.wz = 0.0
+
         speed = math.hypot(self.vx, self.vy)
         moving = speed > self.speed_deadband
         turning = abs(self.wz) > self.turn_deadband
@@ -165,18 +173,21 @@ class PugGaitController(Node):
         for prefix, phase_offset, hip_sign, leg_sign in LEG_CONFIG:
             local_phase = (self.gait_phase + phase_offset) % (2.0 * math.pi)
 
-            leg_dir = base_dir
-            if not moving and turning:
-                # Pure spot-turn: walk left-side and right-side legs in
-                # opposite directions (tank-turn style) so the body
-                # actually rotates instead of just leaning.
-                turn_sign = 1.0 if self.wz > 0.0 else -1.0
-                leg_dir = hip_sign * turn_sign
+            # Differential kinematics: left and right legs move at different speeds/directions
+            # hip_sign is -1.0 for left legs, 1.0 for right legs
+            v_leg = self.vx + (hip_sign * self.wz * 0.4)
+            leg_dir = 1.0 if v_leg >= 0.0 else -1.0
 
-            thigh_angle = leg_sign * self.thigh_amp * leg_dir * math.cos(local_phase)
+            amp_factor = 1.0
+            if moving and turning:
+                # Scale the stride amplitude for the inner legs so it turns smoothly
+                max_v = abs(self.vx) + abs(self.wz * 0.4)
+                amp_factor = abs(v_leg) / max_v if max_v > 0.001 else 1.0
+
+            thigh_angle = leg_sign * (self.thigh_amp * amp_factor) * leg_dir * math.cos(local_phase)
             # Bend the knee (lift the foot) only during the first half of
             # this leg's local cycle -- that half is this leg's swing phase.
-            calf_angle = -leg_sign * self.calf_amp * max(0.0, math.sin(local_phase))
+            calf_angle = -leg_sign * (self.calf_amp * amp_factor) * max(0.0, math.sin(local_phase))
             hip_angle = hip_sign * (
                 self.hip_turn_gain * self.wz + self.hip_strafe_gain * self.vy)
 
