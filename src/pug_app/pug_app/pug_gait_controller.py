@@ -59,13 +59,14 @@ JOINT_NAMES = [
     'rb_joint', 'rb_thigh', 'rb_calf',
 ]
 
-# (leg prefix, trot-group phase offset [rad], hip sign, thigh/calf sign)
+# (leg prefix, trot-group phase offset [rad], hip sign, thigh/calf sign, x_sign, y_sign)
 # Diagonal trot pairing: lf+rb move together, lb+rf move together.
+# x_sign: 1 for front, -1 for back. y_sign: 1 for left, -1 for right.
 LEG_CONFIG = [
-    ('lf', 0.0,     -1.0, -1.0),
-    ('lb', math.pi, -1.0, -1.0),
-    ('rf', math.pi,  1.0,  1.0),
-    ('rb', 0.0,      1.0,  1.0),
+    ('lf', 0.0,     -1.0, -1.0,  1.0,  1.0),
+    ('lb', math.pi, -1.0, -1.0, -1.0,  1.0),
+    ('rf', math.pi,  1.0,  1.0,  1.0, -1.0),
+    ('rb', 0.0,      1.0,  1.0, -1.0, -1.0),
 ]
 
 JOINT_LIMIT = 2.0  # rad, matches <limit lower="-2" upper="2".../> in the xacro
@@ -111,6 +112,10 @@ class PugGaitController(Node):
         self.turn_deadband = self.get_parameter('turn_deadband').value
 
         # ---- state -----------------------------------------------------------
+        self.cmd_vx = 0.0
+        self.cmd_vy = 0.0
+        self.cmd_wz = 0.0
+
         self.vx = 0.0
         self.vy = 0.0
         self.wz = 0.0
@@ -131,12 +136,17 @@ class PugGaitController(Node):
             f'publishing to "{command_topic}".')
 
     def cmd_vel_callback(self, msg: Twist):
-        self.vx = msg.linear.x
-        self.vy = msg.linear.y
-        self.wz = msg.angular.z
+        self.cmd_vx = msg.linear.x
+        self.cmd_vy = msg.linear.y
+        self.cmd_wz = msg.angular.z
         self.last_cmd_time = self.get_clock().now()
 
     def update(self):
+        # NO DELAY: Respond to keyboard commands instantly!
+        self.vx = self.cmd_vx
+        self.vy = self.cmd_vy
+        self.wz = self.cmd_wz
+
         # Safety timeout: disabled per user request so robot keeps walking
         # if (self.get_clock().now() - self.last_cmd_time).nanoseconds > 500_000_000:
         #     self.vx = 0.0
@@ -163,18 +173,12 @@ class PugGaitController(Node):
 
         self.gait_phase = (self.gait_phase + omega * self.dt) % (2.0 * math.pi)
 
-        # base_dir is exactly the old vx_dir logic, untouched: it drives the
-        # already-working forward/backward walking.
-        base_dir = 0.0
-        if moving:
-            base_dir = 1.0 if self.vx >= 0.0 else -1.0
-
         commands = [0.0] * len(JOINT_NAMES)
-        for prefix, phase_offset, hip_sign, leg_sign in LEG_CONFIG:
+        for prefix, phase_offset, hip_sign, leg_sign, x_sign, y_sign in LEG_CONFIG:
             local_phase = (self.gait_phase + phase_offset) % (2.0 * math.pi)
 
-            # Differential kinematics: left and right legs move at different speeds/directions
-            # hip_sign is -1.0 for left legs, 1.0 for right legs
+            # Robust Differential Skid-Steer Kinematics
+            # Left and right legs move at different speeds/directions based on yaw rate
             v_leg = self.vx + (hip_sign * self.wz * 0.4)
             leg_dir = 1.0 if v_leg >= 0.0 else -1.0
 
@@ -188,8 +192,10 @@ class PugGaitController(Node):
             # Bend the knee (lift the foot) only during the first half of
             # this leg's local cycle -- that half is this leg's swing phase.
             calf_angle = -leg_sign * (self.calf_amp * amp_factor) * max(0.0, math.sin(local_phase))
-            hip_angle = hip_sign * (
-                self.hip_turn_gain * self.wz + self.hip_strafe_gain * self.vy)
+
+            # Keep legs straight during turns to prevent them from crashing into
+            # the chassis and freezing the physics engine!
+            hip_angle = 0.0
 
             commands[JOINT_NAMES.index(f'{prefix}_joint')] = clamp(
                 hip_angle, -JOINT_LIMIT, JOINT_LIMIT)

@@ -22,7 +22,7 @@
   </include>
 
   <node pkg="ros_gz_sim" exec="create" name="spawn_pug"
-        args="-topic /robot_description -name pug -x 0.0 -y 0.0 -z 0.11"/>
+        args="-topic /robot_description -name pug -x 0.0 -y 0.0 -z 0.05"/>
 
   <!-- Bridges Gazebo Transport topics to ROS 2. /scan and /imu added here so the
        lidar_sensor and imu_sensor defined in pug.gazebo.xacro become real ROS 2
@@ -56,11 +56,7 @@
     <param name="use_sim_time" value="true"/>
   </node>
 
-  <!-- TF bridges for sensors to resolve their frames in Cartographer -->
-  <node pkg="tf2_ros" exec="static_transform_publisher" name="lidar_frame_bridge"
-        args="0 0 0 0 0 0 lidar_link pug/base_footprint/lidar_sensor"/>
-  <node pkg="tf2_ros" exec="static_transform_publisher" name="imu_frame_bridge"
-        args="0 0 0 0 0 0 imu_link pug/base_footprint/imu_sensor"/>
+  <!-- TF bridges for sensors to resolve their frames in Cartographer (removed, using gz_frame_id natively) -->
 
   <!-- Cartographer SLAM -->
   <node pkg="cartographer_ros" exec="cartographer_node" name="cartographer_node"

@@ -69,6 +69,7 @@
   <!-- type MUST be "ray", not "gpu_lidar" -->
   <gazebo reference="lidar_link">
     <sensor name="lidar_sensor" type="gpu_lidar">
+      <gz_frame_id>lidar_link</gz_frame_id>
       <pose>0 0 0.03 0 0 0</pose>
       <topic>scan</topic>
       <update_rate>20</update_rate>
@@ -95,6 +96,7 @@
   <!-- ===================== IMU sensor ===================== -->
   <gazebo reference="imu_link">
     <sensor name="imu_sensor" type="imu">
+      <gz_frame_id>imu_link</gz_frame_id>
       <topic>imu</topic>
       <update_rate>100</update_rate>
       <always_on>true</always_on>
@@ -103,6 +105,7 @@
   </gazebo>
 
   <!-- ===================== Odometry Publisher ===================== -->
+  <!-- Leg/Simulation Odometry Source -->
   <gazebo>
     <plugin filename="gz-sim-odometry-publisher-system"
             name="gz::sim::systems::OdometryPublisher">

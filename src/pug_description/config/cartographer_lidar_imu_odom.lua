@@ -8,7 +8,7 @@ options = {
   tracking_frame = "imu_link",
   published_frame = "base_footprint",
   odom_frame = "odom",
-  provide_odom_frame = true,
+  provide_odom_frame = false,
   publish_frame_projected_to_2d = true,
   use_odometry = true,
   use_nav_sat = false,
@@ -32,24 +32,38 @@ MAP_BUILDER.use_trajectory_builder_2d = true
 
 -- Tightly-Coupled IMU + LiDAR + Odometry Tuning
 TRAJECTORY_BUILDER_2D.use_imu_data = true
-TRAJECTORY_BUILDER_2D.min_range = 0.4
+TRAJECTORY_BUILDER_2D.min_range = 0.15
 TRAJECTORY_BUILDER_2D.max_range = 10.0
-TRAJECTORY_BUILDER_2D.missing_data_ray_length = 10.0
+TRAJECTORY_BUILDER_2D.missing_data_ray_length = 2.0 -- Keep this short to prevent erasing obstacles
+
+TRAJECTORY_BUILDER_2D.submaps.grid_options_2d.resolution = 0.05 -- Revert to 0.05 so bouncing LiDAR hits can accumulate into solid lines
+
+TRAJECTORY_BUILDER_2D.motion_filter.max_time_seconds = 2.0
+TRAJECTORY_BUILDER_2D.motion_filter.max_distance_meters = 0.1
+TRAJECTORY_BUILDER_2D.motion_filter.max_angle_radians = math.rad(0.5)
+
+-- Filter out laser hits on the floor caused by the robot pitching/bobbing
+TRAJECTORY_BUILDER_2D.min_z = 0.05
+TRAJECTORY_BUILDER_2D.max_z = 1.0
 TRAJECTORY_BUILDER_2D.imu_gravity_time_constant = 1.0
 
 -- Use correlative scan matcher to help when odometry drifts
 TRAJECTORY_BUILDER_2D.use_online_correlative_scan_matching = true
 TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.1
-TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(20.)
+TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(5.)
 TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.translation_delta_cost_weight = 1e-1
 TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.rotation_delta_cost_weight = 1e-1
 TRAJECTORY_BUILDER_2D.submaps.num_range_data = 90
 
 -- Ceres Scan Matcher (Local SLAM Fusion)
 -- Balances LiDAR (occupied_space), Odom translation (translation_weight), and IMU/Odom rotation (rotation_weight)
-TRAJECTORY_BUILDER_2D.ceres_scan_matcher.occupied_space_weight = 1.0
-TRAJECTORY_BUILDER_2D.ceres_scan_matcher.translation_weight = 15.0
-TRAJECTORY_BUILDER_2D.ceres_scan_matcher.rotation_weight = 40.0
+TRAJECTORY_BUILDER_2D.ceres_scan_matcher.occupied_space_weight = 10.0
+TRAJECTORY_BUILDER_2D.ceres_scan_matcher.translation_weight = 50.0
+TRAJECTORY_BUILDER_2D.ceres_scan_matcher.rotation_weight = 100.0
+
+-- Default probabilities for optimal quality (clean walls, no disappearing)
+TRAJECTORY_BUILDER_2D.submaps.range_data_inserter.probability_grid_range_data_inserter.hit_probability = 0.55
+TRAJECTORY_BUILDER_2D.submaps.range_data_inserter.probability_grid_range_data_inserter.miss_probability = 0.49
 
 -- Pose Graph (Global SLAM Fusion)
 POSE_GRAPH.optimize_every_n_nodes = 30

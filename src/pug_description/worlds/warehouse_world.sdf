@@ -20,16 +20,16 @@
       <direction>-0.5 0.1 -0.9</direction>
     </light>
 
-    <!-- Floor (Reduced to 8x8) -->
+    <!-- Floor (Reduced to 4x4) -->
     <model name="floor">
       <static>true</static>
       <pose>0 0 0 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry>
+          <geometry><plane><normal>0 0 1</normal><size>4 4</size></plane></geometry>
         </collision>
         <visual name="visual">
-          <geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry>
+          <geometry><plane><normal>0 0 1</normal><size>4 4</size></plane></geometry>
           <material>
             <ambient>0.8 0.8 0.8 1</ambient>
             <diffuse>0.8 0.8 0.8 1</diffuse>
@@ -38,55 +38,77 @@
       </link>
     </model>
 
-    <!-- Outer Walls (8x8) -->
+    <!-- Outer Walls (4x4) -->
     <model name="wall_n">
-      <static>true</static><pose>0 4 0.5 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>8 0.2 1</size></box></geometry></collision><visual name="v"><geometry><box><size>8 0.2 1</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
+      <static>true</static><pose>0 2 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>4 0.1 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>4 0.1 0.3</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
     </model>
     <model name="wall_s">
-      <static>true</static><pose>0 -4 0.5 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>8 0.2 1</size></box></geometry></collision><visual name="v"><geometry><box><size>8 0.2 1</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
+      <static>true</static><pose>0 -2 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>4 0.1 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>4 0.1 0.3</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
     </model>
     <model name="wall_e">
-      <static>true</static><pose>4 0 0.5 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.2 8 1</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 8 1</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
+      <static>true</static><pose>2 0 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.1 4 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 4 0.3</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
     </model>
     <model name="wall_w">
-      <static>true</static><pose>-4 0 0.5 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.2 8 1</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 8 1</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
+      <static>true</static><pose>-2 0 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.1 4 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 4 0.3</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
     </model>
 
     <!-- Square and Rectangle Obstacles -->
     
     <model name="obs_box_1">
-      <static>true</static><pose>-2 -2 0.5 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>1.0 1.0 1</size></box></geometry></collision><visual name="v"><geometry><box><size>1.0 1.0 1</size></box></geometry><material><ambient>0.3 0.8 0.3 1</ambient></material></visual></link>
+      <static>true</static><pose>-1 -1 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.4 0.4 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.4 0.4 0.3</size></box></geometry><material><ambient>0.3 0.8 0.3 1</ambient></material></visual></link>
     </model>
 
     <model name="obs_rect_1">
-      <static>true</static><pose>2 2 0.5 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>2.0 0.5 1</size></box></geometry></collision><visual name="v"><geometry><box><size>2.0 0.5 1</size></box></geometry><material><ambient>0.8 0.3 0.3 1</ambient></material></visual></link>
+      <static>true</static><pose>1 1 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>1.0 0.2 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>1.0 0.2 0.3</size></box></geometry><material><ambient>0.8 0.3 0.3 1</ambient></material></visual></link>
     </model>
 
     <model name="obs_box_2">
-      <static>true</static><pose>-2 2 0.5 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.8 0.8 1</size></box></geometry></collision><visual name="v"><geometry><box><size>0.8 0.8 1</size></box></geometry><material><ambient>0.3 0.3 0.8 1</ambient></material></visual></link>
+      <static>true</static><pose>-1 1 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.3 0.3 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.3 0.3 0.3</size></box></geometry><material><ambient>0.3 0.3 0.8 1</ambient></material></visual></link>
     </model>
 
     <model name="obs_rect_2">
-      <static>true</static><pose>2 -2 0.5 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.5 1.5 1</size></box></geometry></collision><visual name="v"><geometry><box><size>0.5 1.5 1</size></box></geometry><material><ambient>0.8 0.8 0.3 1</ambient></material></visual></link>
+      <static>true</static><pose>1 -1 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.2 0.8 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 0.8 0.3</size></box></geometry><material><ambient>0.8 0.8 0.3 1</ambient></material></visual></link>
     </model>
 
     <model name="obs_rect_3">
-      <static>true</static><pose>0 1 0.5 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>1.5 0.3 1</size></box></geometry></collision><visual name="v"><geometry><box><size>1.5 0.3 1</size></box></geometry><material><ambient>0.7 0.2 0.7 1</ambient></material></visual></link>
+      <static>true</static><pose>0 0.5 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.8 0.15 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.8 0.15 0.3</size></box></geometry><material><ambient>0.7 0.2 0.7 1</ambient></material></visual></link>
     </model>
     
     <model name="obs_box_3">
-      <static>true</static><pose>0 -1 0.5 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.6 0.6 1</size></box></geometry></collision><visual name="v"><geometry><box><size>0.6 0.6 1</size></box></geometry><material><ambient>0.2 0.7 0.7 1</ambient></material></visual></link>
+      <static>true</static><pose>0 -0.5 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.2 0.2 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 0.2 0.3</size></box></geometry><material><ambient>0.2 0.7 0.7 1</ambient></material></visual></link>
     </model>
 
+    <!-- Additional Obstacles -->
+    <model name="obs_box_4">
+      <static>true</static><pose>-1.5 0 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.3 0.3 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.3 0.3 0.3</size></box></geometry><material><ambient>0.9 0.4 0.2 1</ambient></material></visual></link>
+    </model>
+
+    <model name="obs_rect_4">
+      <static>true</static><pose>1.5 0 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.8 0.2 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.8 0.2 0.3</size></box></geometry><material><ambient>0.2 0.9 0.4 1</ambient></material></visual></link>
+    </model>
+
+    <model name="obs_box_5">
+      <static>true</static><pose>0 1.5 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.25 0.25 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.25 0.25 0.3</size></box></geometry><material><ambient>0.4 0.2 0.9 1</ambient></material></visual></link>
+    </model>
+
+    <model name="obs_rect_5">
+      <static>true</static><pose>0 -1.5 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.2 0.8 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 0.8 0.3</size></box></geometry><material><ambient>0.9 0.9 0.2 1</ambient></material></visual></link>
+    </model>
+
+    
   </world>
 </sdf>

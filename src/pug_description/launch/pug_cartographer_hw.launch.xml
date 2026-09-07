@@ -1,0 +1,30 @@
+<launch>
+  <let name="urdf_file" value="$(find-pkg-share pug_description)/urdf/rospug.urdf.xacro"/>
+  <let name="robot_description_content" value="$(command 'xacro $(var urdf_file)')"/>
+
+  <!-- Robot State Publisher to provide TF from URDF locally in ROS 2. 
+       This ensures tf_static is reliably available for Cartographer. -->
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher">
+    <param name="robot_description" value="$(var robot_description_content)"/>
+    <param name="use_sim_time" value="false"/>
+  </node>
+
+  <!-- Cartographer SLAM with cartographer.lua (tight IMU+LiDAR fusion) -->
+  <node pkg="cartographer_ros" exec="cartographer_node" name="cartographer_node"
+        args="-configuration_directory $(find-pkg-share pug_description)/config -configuration_basename cartographer.lua">
+    <remap from="scan" to="scan_raw" />
+    <remap from="imu" to="imu_corrected" />
+    <param name="use_sim_time" value="false"/>
+  </node>
+
+  <!-- Cartographer Occupancy Grid Node to publish /map -->
+  <node pkg="cartographer_ros" exec="cartographer_occupancy_grid_node" name="cartographer_occupancy_grid_node"
+        args="-resolution 0.05">
+    <param name="use_sim_time" value="false"/>
+  </node>
+
+  <!-- RViz2 for visualization -->
+  <node pkg="rviz2" exec="rviz2" name="rviz2" args="-d $(find-pkg-share pug_description)/rviz/pug.rviz">
+    <param name="use_sim_time" value="false"/>
+  </node>
+</launch>
