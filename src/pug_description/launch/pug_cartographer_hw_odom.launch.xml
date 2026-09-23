@@ -2,21 +2,18 @@
   <let name="urdf_file" value="$(find-pkg-share pug_description)/urdf/rospug.urdf.xacro"/>
   <let name="robot_description_content" value="$(command 'xacro $(var urdf_file)')"/>
 
-  <!-- Robot State Publisher to provide TF from URDF locally in ROS 2. 
-       If your ROS 1 hardware already publishes the full TF tree (including tf_static), 
-       you might not need this node in ROS 2. -->
+  <!-- Robot State Publisher: builds TF tree from URDF + real joint states -->
   <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher">
     <param name="robot_description" value="$(var robot_description_content)"/>
     <param name="use_sim_time" value="false"/>
   </node>
 
-  <!-- Cartographer SLAM with cartographer_lidar_imu_odom.lua (tight IMU+LiDAR+Odom fusion) -->
+
+  <!-- Cartographer SLAM: receives timestamp-corrected data from WebSocket proxy -->
   <node pkg="cartographer_ros" exec="cartographer_node" name="cartographer_node"
-        args="-configuration_directory $(find-pkg-share pug_description)/config -configuration_basename cartographer_lidar_imu_odom.lua">
-    <!-- Remap these if your ROS 1 topics have different names -->
-    <!-- <remap from="scan" to="scan" /> -->
-    <!-- <remap from="imu" to="imu/data" /> -->
-    <!-- <remap from="odom" to="odom" /> -->
+        args="-configuration_directory $(find-pkg-share pug_description)/config -configuration_basename cartographer_lidar_imu_odom_copy.lua">
+    <remap from="scan" to="scan_corrected" />
+    <remap from="imu" to="imu_corrected" />
     <param name="use_sim_time" value="false"/>
   </node>
 
@@ -26,8 +23,9 @@
     <param name="use_sim_time" value="false"/>
   </node>
 
-  <!-- RViz2 for visualization -->
-  <node pkg="rviz2" exec="rviz2" name="rviz2" args="-d $(find-pkg-share pug_description)/rviz/pug.rviz">
+  <!-- RViz2 with minimal hardware mapping config. respawn="true" auto-restarts on crash. -->
+  <node pkg="rviz2" exec="rviz2" name="rviz2" respawn="true"
+        args="-d $(find-pkg-share pug_description)/rviz/pug_hw.rviz">
     <param name="use_sim_time" value="false"/>
   </node>
 </launch>

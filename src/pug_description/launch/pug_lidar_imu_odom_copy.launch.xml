@@ -30,7 +30,9 @@
   <node pkg="ros_gz_bridge" exec="parameter_bridge" name="bridge"
         args="/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock
               /scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan
-              /imu@sensor_msgs/msg/Imu[gz.msgs.IMU">
+              /imu@sensor_msgs/msg/Imu[gz.msgs.IMU
+              /model/pug/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry">
+    <remap from="/model/pug/odometry" to="/odom"/>
   </node>
 
   <node pkg="controller_manager" exec="spawner" name="joint_state_broadcaster_spawner"
@@ -54,15 +56,10 @@
     <param name="use_sim_time" value="true"/>
   </node>
 
-  <!-- TF bridges for sensors to resolve their frames in Cartographer -->
-  <node pkg="tf2_ros" exec="static_transform_publisher" name="lidar_frame_bridge"
-        args="0 0 0 0 0 0 lidar_link pug/base_footprint/lidar_sensor"/>
-  <node pkg="tf2_ros" exec="static_transform_publisher" name="imu_frame_bridge"
-        args="0 0 0 0 0 0 imu_link pug/base_footprint/imu_sensor"/>
+  <!-- TF bridges for sensors to resolve their frames in Cartographer (removed, using gz_frame_id natively) -->
 
-  <!-- Cartographer SLAM -->
   <node pkg="cartographer_ros" exec="cartographer_node" name="cartographer_node"
-        args="-configuration_directory $(find-pkg-share pug_description)/config -configuration_basename cartographer.lua">
+        args="-configuration_directory $(find-pkg-share pug_description)/config -configuration_basename cartographer_lidar_imu_odom_copy.lua">
     <param name="use_sim_time" value="true"/>
   </node>
 

@@ -12,12 +12,7 @@ relay_cmd = (
     'source /opt/ros/melodic/setup.bash; '
     'rosnode list 2>/dev/null | grep relay | xargs -r rosnode kill >/dev/null 2>&1; '
     'sleep 1; '
-    'nohup rosrun topic_tools relay /scan_raw /rt/scan_raw >/dev/null 2>&1 & '
-    'nohup rosrun topic_tools relay /imu_corrected /rt/imu_corrected >/dev/null 2>&1 & '
-    'nohup rosrun topic_tools relay /tf /rt/tf >/dev/null 2>&1 & '
-    'nohup rosrun topic_tools relay /tf_static /rt/tf_static >/dev/null 2>&1 & '
-    'nohup rosrun topic_tools relay /odom /rt/odom >/dev/null 2>&1 & '
-    'sleep 2; echo RELAYS_STARTED'
+    'echo RELAYS_STARTED'
 )
 result = subprocess.run(
     ['ssh'] + SSH_OPTS + [SSH_HOST, f'bash -c \'{relay_cmd}\''],

@@ -31,14 +31,14 @@ def get_rosbag_options(path):
 
 def main():
     reader = rosbag2_py.SequentialReader()
-    storage, converter = get_rosbag_options('pug_eval_data_2')
+    storage, converter = get_rosbag_options('pug_eval_data_3')
     reader.open(storage, converter)
     
     topic_types = reader.get_all_topics_and_types()
     type_map = {t.name: t.type for t in topic_types}
     
     tf_msg_type = get_message(type_map['/tf'])
-    gt_msg_type = get_message(type_map['/ground_truth/odom'])
+    gt_msg_type = get_message(type_map['/odom'])
     
     map_to_odom = None
     odom_to_base = None
@@ -97,7 +97,7 @@ def main():
                 cartographer_traj.append(f"{timestamp/1e9:.6f} {tx} {ty} {tz} {qx} {qy} {qz} {qw}")
                 odom_to_base = None 
                 
-        elif topic == '/ground_truth/odom':
+        elif topic == '/odom':
             msg = deserialize_message(data, gt_msg_type)
             tx = msg.pose.pose.position.x
             ty = msg.pose.pose.position.y

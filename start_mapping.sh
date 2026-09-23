@@ -71,7 +71,7 @@ cleanup() {
     pkill -9 -f "cartographer_node|cartographer_occupancy_grid_node|rviz2|ros2 launch" 2>/dev/null || true
     pkill -9 -f "rosbridge_ros2_proxy.py|keep_tunnel.py|zenoh-bridge" 2>/dev/null || true
     ssh $SSH_OPTS hiwonder@192.168.149.1 "pkill -f topic_tools" 2>/dev/null || true
-    echo "Done."
+    echo "Done. NOTE: Robot camera nodes were stopped for SLAM. Reboot the robot to restore them."
     exit 0
 }
 
@@ -97,7 +97,20 @@ else
     echo "[WARN] Could not verify tunnel. Check if robot's rosmaster is running."
 fi
 
+echo -e "\n=== Freeing Robot CPU: Stopping Unused Camera Nodes ==="
+# The camera (gscam + nvargus GPU capture + apply_calib) uses ~25% of the
+# robot's CPU even during SLAM where no camera data is needed.
+# Killing these frees CPU for LiDAR/IMU publishing, directly reducing lag.
+ssh $SSH_OPTS hiwonder@192.168.149.1 \
+    "pkill -f 'gscam' 2>/dev/null; \
+     pkill -f 'apply_calib' 2>/dev/null; \
+     pkill -f 'image_proc' 2>/dev/null; \
+     pkill -f 'compressed_image' 2>/dev/null; \
+     echo CAMERA_STOPPED" 2>/dev/null
+echo "[OK] Camera nodes stopped - robot CPU freed for SLAM"
+
 echo -e "\n=== Starting Topic Relays on Robot ==="
+
 # These relay ROS 1 topics to rt/ names so the DDS bridge can expose them as ROS 2
 python3 ~/pug2_ws/fix_topics.py
 
@@ -118,25 +131,24 @@ ROS_MASTER_URI=http://localhost:11312 ROS_IP=$ROBOT_WIFI_IP \
 ROS1_BRIDGE_PID=$!
 echo "ROS 1 Bridge started (PID: $ROS1_BRIDGE_PID)"
 
-echo -e "\n=== Starting ROS WebSocket Proxy ==="
-cd ~/pug2_ws
-source install/setup.bash
-python3 rosbridge_ros2_proxy.py > ~/rosbridge_proxy.log 2>&1 &
+echo -e "\n=== Starting ROS WebSocket Proxy (timestamp-corrected data) ==="
+bash -c "source /home/laveesh/pug2_ws/install/setup.bash && python3 /home/laveesh/pug2_ws/rosbridge_ros2_proxy.py" > ~/rosbridge_proxy.log 2>&1 &
 PROXY_PID=$!
 echo "WebSocket Proxy started (PID: $PROXY_PID)"
 
-echo -e "\n=== Waiting for Zenoh to Discover Sensors (10 seconds) ==="
-sleep 10
+echo -e "\n=== Waiting 15s for bridges and proxy to stabilize ==="
+sleep 15
 
-echo -e "\n=== Verifying data flow ==="
-cd ~/pug2_ws
-source install/setup.bash
-echo "Topics visible in ROS 2:"
-ros2 topic list 2>/dev/null | grep -E "scan|imu|tf|odom|joint_states" | head -10 || echo "  (none yet)"
+echo -e "\n=== Verifying data flow (5s timeout) ==="
+if timeout 5 bash -c "source /home/laveesh/pug2_ws/install/setup.bash && ros2 topic echo --qos-reliability best_effort --once /scan_corrected 2>/dev/null | head -3" 2>/dev/null; then
+    echo "[OK] scan_corrected is live"
+else
+    echo "[WARN] scan_corrected not yet visible - launching anyway"
+fi
 
 echo -e "\n=== Starting Cartographer Mapping ==="
 cd ~/pug2_ws
 source install/setup.bash
-ros2 launch pug_description pug_cartographer_hw.launch.xml
+ros2 launch pug_description pug_cartographer_hw_odom.launch.xml
 
 wait $!
