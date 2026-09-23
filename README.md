@@ -53,9 +53,9 @@ source install/setup.bash
 
 Here is a detailed breakdown of the main launch files and nodes, along with the commands to run them.
 
-### 1. Main Simulation Launch (`pug.launch.xml`)
+### 1. Main Simulation Launch (`pug_lidar_imu_odom.launch.xml`)
 
-This is the primary launch file. It performs several actions at once:
+This is the primary launch file for simulation. It performs several actions at once:
 - Loads the URDF via `xacro` and starts `robot_state_publisher`.
 - Starts Gazebo Sim (`ros_gz_sim`) and spawns the Pug robot.
 - Bridges Gazebo topics (like `/scan`, `/imu`, `/odom`, `/tf`) to ROS 2 topics using `ros_gz_bridge`.
@@ -65,17 +65,38 @@ This is the primary launch file. It performs several actions at once:
 
 **Command:**
 ```bash
-ros2 launch pug_description pug.launch.xml
+ros2 launch pug_description pug_lidar_imu_odom.launch.xml
 ```
 
 **Changing the World:**
 You can specify a different Gazebo world using the `world` argument (e.g., `empty.sdf`).
 ```bash
-ros2 launch pug_description pug.launch.xml world:=empty.sdf
+ros2 launch pug_description pug_lidar_imu_odom.launch.xml world:=empty.sdf
 ```
 
+### 2. Cartographer SLAM Launch (`cartographer_lidar_imu_odom.launch.xml`)
 
-### 2. Running the Gait Controller Manually
+This launch file starts the Cartographer node for SLAM (Simultaneous Localization and Mapping) using Lidar, IMU, and Odometry data.
+
+**Command:**
+```bash
+ros2 launch pug_description cartographer_lidar_imu_odom.launch.xml
+```
+
+### 3. Hardware Mapping Launch
+
+These launch files are used for mapping on the real hardware (Pug robot).
+- For basic hardware mapping:
+  ```bash
+  ros2 launch pug_description pug_cartographer_hw.launch.xml
+  ```
+- For hardware mapping utilizing odometry:
+  ```bash
+  ros2 launch pug_description pug_cartographer_hw_odom.launch.xml
+  ```
+
+
+### 4. Running the Gait Controller Manually
 
 If you launch the robot without the gait controller or need to restart it, you can run the `pug_gait_controller` node manually from the `pug_app` package.
 
