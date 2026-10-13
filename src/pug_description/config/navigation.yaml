@@ -1,0 +1,7 @@
+image: /home/laveesh/pug2_ws/src/pug_description/config/navigation.png
+mode: trinary
+resolution: 0.050
+origin: [-1.314, -1.198, 0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

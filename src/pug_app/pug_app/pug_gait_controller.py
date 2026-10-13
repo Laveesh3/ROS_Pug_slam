@@ -89,12 +89,15 @@ class PugGaitController(Node):
         self.declare_parameter('calf_lift_amplitude', 0.45)   # rad, knee bend during swing
         self.declare_parameter('hip_turn_gain', 0.30)         # rad per rad/s angular.z
         self.declare_parameter('hip_strafe_gain', 0.30)       # rad per m/s linear.y
+        # Hip stabilization: pushes stance legs outward to keep body level during trot
+        # Hip stabilization disabled by default for smoother, less jerky teleop driving
+        self.declare_parameter('hip_stabilize_gain', 0.0)    # rad, abduction per stance leg
 
         self.declare_parameter('min_step_freq', 0.6)    # Hz, at min commanded speed
         self.declare_parameter('max_step_freq', 2.2)    # Hz, at max_speed
         self.declare_parameter('max_speed', 0.6)        # m/s -> maps to max_step_freq
-        self.declare_parameter('speed_deadband', 0.03)  # m/s
-        self.declare_parameter('turn_deadband', 0.03)   # rad/s
+        self.declare_parameter('speed_deadband', 0.02)  # m/s
+        self.declare_parameter('turn_deadband', 0.01)   # rad/s
 
         cmd_vel_topic = self.get_parameter('cmd_vel_topic').value
         command_topic = self.get_parameter('command_topic').value
@@ -104,6 +107,7 @@ class PugGaitController(Node):
         self.calf_amp = self.get_parameter('calf_lift_amplitude').value
         self.hip_turn_gain = self.get_parameter('hip_turn_gain').value
         self.hip_strafe_gain = self.get_parameter('hip_strafe_gain').value
+        self.hip_stabilize_gain = self.get_parameter('hip_stabilize_gain').value
 
         self.min_freq = self.get_parameter('min_step_freq').value
         self.max_freq = self.get_parameter('max_step_freq').value
@@ -147,11 +151,14 @@ class PugGaitController(Node):
         self.vy = self.cmd_vy
         self.wz = self.cmd_wz
 
-        # Safety timeout: disabled per user request so robot keeps walking
-        # if (self.get_clock().now() - self.last_cmd_time).nanoseconds > 500_000_000:
-        #     self.vx = 0.0
-        #     self.vy = 0.0
-        #     self.wz = 0.0
+        # Safety timeout: if no cmd_vel received within 1.5s, stop robot
+        if (self.get_clock().now() - self.last_cmd_time).nanoseconds > 1_500_000_000:
+            self.cmd_vx = 0.0
+            self.cmd_vy = 0.0
+            self.cmd_wz = 0.0
+            self.vx = 0.0
+            self.vy = 0.0
+            self.wz = 0.0
 
         speed = math.hypot(self.vx, self.vy)
         moving = speed > self.speed_deadband
@@ -165,9 +172,8 @@ class PugGaitController(Node):
             return
 
         # Step frequency scales with forward/lateral speed. A turn-in-place
-        # (moving == False but turning == True) still needs the legs
-        # cycling to pivot, so it gets a fixed moderate frequency.
-        speed_ratio = clamp(speed / self.max_speed, 0.0, 1.0) if moving else 0.3
+        # scales with angular speed so light turns are gentle and hard turns are fast.
+        speed_ratio = clamp(speed / self.max_speed, 0.0, 1.0) if moving else clamp(abs(self.wz) / 1.5, 0.3, 1.0)
         step_freq = self.min_freq + speed_ratio * (self.max_freq - self.min_freq)
         omega = 2.0 * math.pi * step_freq
 
@@ -177,25 +183,51 @@ class PugGaitController(Node):
         for prefix, phase_offset, hip_sign, leg_sign, x_sign, y_sign in LEG_CONFIG:
             local_phase = (self.gait_phase + phase_offset) % (2.0 * math.pi)
 
-            # Robust Differential Skid-Steer Kinematics
-            # Left and right legs move at different speeds/directions based on yaw rate
-            v_leg = self.vx + (hip_sign * self.wz * 0.4)
-            leg_dir = 1.0 if v_leg >= 0.0 else -1.0
+            if moving and not turning:
+                # --- PURE FORWARD / LATERAL: all legs move in perfect unison ---
+                # DO NOT mix wz here — keeps the robot dead-straight with no drift
+                v_leg = self.vx
+                leg_dir = 1.0 if v_leg >= 0.0 else -1.0
+                amp_factor = 1.0
 
-            amp_factor = 1.0
-            if moving and turning:
-                # Scale the stride amplitude for the inner legs so it turns smoothly
+            elif turning and not moving:
+                # --- PURE SPOT TURN: left/right legs walk in opposite directions ---
+                # hip_sign is +1 for right legs and -1 for left legs.
+                # Multiplying by wz direction gives the correct skid-steer pivot.
+                turn_dir = 1.0 if self.wz > 0.0 else -1.0
+                leg_dir = hip_sign * turn_dir
+                # Scale the leg stride amplitude based on how hard they press turn!
+                amp_factor = clamp(abs(self.wz) / 0.8, 0.45, 1.0)
+
+            else:
+                # --- COMBINED MOVE + TURN: differential drive (skid-steer) ---
+                v_leg = self.vx + (hip_sign * self.wz * 0.4)
                 max_v = abs(self.vx) + abs(self.wz * 0.4)
+                # Prevent the 0.0 edge case by using a tiny epsilon
+                leg_dir = 1.0 if v_leg > 0.001 else (-1.0 if v_leg < -0.001 else (1.0 if self.vx >= 0.0 else -1.0))
                 amp_factor = abs(v_leg) / max_v if max_v > 0.001 else 1.0
 
             thigh_angle = leg_sign * (self.thigh_amp * amp_factor) * leg_dir * math.cos(local_phase)
-            # Bend the knee (lift the foot) only during the first half of
-            # this leg's local cycle -- that half is this leg's swing phase.
-            calf_angle = -leg_sign * (self.calf_amp * amp_factor) * max(0.0, math.sin(local_phase))
+            # Bend the knee (lift the foot) only during the first half of swing phase.
+            # Enforce minimum calf lift of 0.35 rad so feet always clear the floor and never drag!
+            calf_lift = max(self.calf_amp * amp_factor, 0.35)
+            calf_angle = -leg_sign * calf_lift * max(0.0, math.sin(local_phase))
 
-            # Keep legs straight during turns to prevent them from crashing into
-            # the chassis and freezing the physics engine!
-            hip_angle = 0.0
+            # --- LATERAL BODY STABILIZATION ---
+            # During stance phase (sin < 0), the leg is on the ground supporting the body.
+            # We push the hip outward (abduction) proportional to how deep into stance it is.
+            # This counteracts the natural trot sway and keeps the body dead-level.
+            # During swing phase (sin > 0), return hip to neutral.
+            # Only apply during straight forward motion; turns handle their own hip angles.
+            stance_depth = max(0.0, -math.sin(local_phase))  # 0 during swing, >0 during stance
+            if moving and not turning:
+                # y_sign: +1 for left legs, -1 for right legs.
+                # Abducting outward (pushing foot away from body center) on the stance leg
+                # shifts the body's CoM back to center, eliminating body roll.
+                hip_angle = y_sign * self.hip_stabilize_gain * stance_depth
+            else:
+                # During turns keep legs neutral to prevent chassis collision
+                hip_angle = 0.0
 
             commands[JOINT_NAMES.index(f'{prefix}_joint')] = clamp(
                 hip_angle, -JOINT_LIMIT, JOINT_LIMIT)

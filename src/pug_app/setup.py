@@ -21,6 +21,7 @@ setup(
     entry_points={
         'console_scripts': [
             'pug_gait_controller = pug_app.pug_gait_controller:main',
+            'odom_to_tf = pug_app.odom_to_tf:main'
         ],
     },
 )

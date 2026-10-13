@@ -20,10 +20,10 @@
       <direction>-0.5 0.1 -0.9</direction>
     </light>
 
-    <!-- Floor (Reduced to 4x4) -->
+    <!-- Floor -->
     <model name="floor">
       <static>true</static>
-      <pose>0 0 0 0 0 0</pose>
+      <pose>1.0 0.5 0 0 0 0</pose>
       <link name="link">
         <collision name="collision">
           <geometry><plane><normal>0 0 1</normal><size>4 4</size></plane></geometry>
@@ -38,77 +38,99 @@
       </link>
     </model>
 
-    <!-- Outer Walls (4x4) -->
-    <model name="wall_n">
-      <static>true</static><pose>0 2 0.15 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>4 0.1 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>4 0.1 0.3</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
-    </model>
-    <model name="wall_s">
-      <static>true</static><pose>0 -2 0.15 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>4 0.1 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>4 0.1 0.3</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
-    </model>
-    <model name="wall_e">
-      <static>true</static><pose>2 0 0.15 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.1 4 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 4 0.3</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
-    </model>
-    <model name="wall_w">
-      <static>true</static><pose>-2 0 0.15 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.1 4 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 4 0.3</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
-    </model>
-
-    <!-- Square and Rectangle Obstacles -->
+    <!-- ========================================== -->
+    <!-- START AND STOP MARKERS -->
+    <!-- ========================================== -->
     
-    <model name="obs_box_1">
-      <static>true</static><pose>-1 -1 0.15 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.4 0.4 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.4 0.4 0.3</size></box></geometry><material><ambient>0.3 0.8 0.3 1</ambient></material></visual></link>
+    <!-- START AREA (Green) - Exactly at (0,0) -->
+    <model name="start_marker">
+      <static>true</static>
+      <pose>0.0 0.0 0.001 0 0 0</pose> 
+      <link name="link">
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>0.4 0.4</size></plane></geometry>
+          <material><ambient>0.1 0.9 0.1 1</ambient><diffuse>0.1 0.9 0.1 1</diffuse></material>
+        </visual>
+      </link>
     </model>
 
-    <model name="obs_rect_1">
-      <static>true</static><pose>1 1 0.15 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>1.0 0.2 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>1.0 0.2 0.3</size></box></geometry><material><ambient>0.8 0.3 0.3 1</ambient></material></visual></link>
+    <!-- STOP AREA (Red) - Outside the Stop door -->
+    <model name="stop_marker">
+      <static>true</static>
+      <pose>0.0 1.5 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>0.4 0.4</size></plane></geometry>
+          <material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ========================================== -->
+    <!-- ROOM WALLS (Compact 2.5m x 2.5m) -->
+    <!-- ========================================== -->
+
+    <!-- North Wall -->
+    <model name="wall_n">
+      <static>true</static><pose>1.45 2.0 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>2.5 0.1 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>2.5 0.1 0.3</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
+    </model>
+    
+    <!-- South Wall -->
+    <model name="wall_s">
+      <static>true</static><pose>1.45 -0.5 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>2.5 0.1 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>2.5 0.1 0.3</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
+    </model>
+
+    <!-- East Wall -->
+    <model name="wall_e">
+      <static>true</static><pose>2.7 0.75 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.1 2.5 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 2.5 0.3</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
+    </model>
+
+    <!-- West Wall (Has 0.6m gaps for Start and Stop) -->
+    <!-- Wall is at X=0.2 (just 20cm in front of the robot!) -->
+    
+    <!-- Bottom Segment -->
+    <model name="wall_w_bottom">
+      <static>true</static><pose>0.2 -0.4 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.1 0.2 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 0.2 0.3</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
+    </model>
+    
+    <!-- Middle Segment (Between Start and Stop doors) -->
+    <model name="wall_w_mid">
+      <static>true</static><pose>0.2 0.75 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.1 0.9 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 0.9 0.3</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
+    </model>
+    
+    <!-- Top Segment -->
+    <model name="wall_w_top">
+      <static>true</static><pose>0.2 1.9 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.1 0.2 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 0.2 0.3</size></box></geometry><material><ambient>0.5 0.5 0.5 1</ambient></material></visual></link>
+    </model>
+
+    <!-- ========================================== -->
+    <!-- OBSTACLES (4 Square Boxes inside) -->
+    <!-- ========================================== -->
+    <model name="obs_box_1">
+      <static>true</static><pose>1.0 0.2 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.3 0.3 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.3 0.3 0.3</size></box></geometry><material><ambient>0.3 0.3 0.3 1</ambient></material></visual></link>
     </model>
 
     <model name="obs_box_2">
-      <static>true</static><pose>-1 1 0.15 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.3 0.3 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.3 0.3 0.3</size></box></geometry><material><ambient>0.3 0.3 0.8 1</ambient></material></visual></link>
+      <static>true</static><pose>1.8 0.2 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.3 0.3 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.3 0.3 0.3</size></box></geometry><material><ambient>0.3 0.3 0.3 1</ambient></material></visual></link>
     </model>
 
-    <model name="obs_rect_2">
-      <static>true</static><pose>1 -1 0.15 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.2 0.8 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 0.8 0.3</size></box></geometry><material><ambient>0.8 0.8 0.3 1</ambient></material></visual></link>
-    </model>
-
-    <model name="obs_rect_3">
-      <static>true</static><pose>0 0.5 0.15 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.8 0.15 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.8 0.15 0.3</size></box></geometry><material><ambient>0.7 0.2 0.7 1</ambient></material></visual></link>
-    </model>
-    
     <model name="obs_box_3">
-      <static>true</static><pose>0 -0.5 0.15 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.2 0.2 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 0.2 0.3</size></box></geometry><material><ambient>0.2 0.7 0.7 1</ambient></material></visual></link>
+      <static>true</static><pose>1.0 1.3 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.3 0.3 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.3 0.3 0.3</size></box></geometry><material><ambient>0.3 0.3 0.3 1</ambient></material></visual></link>
     </model>
 
-    <!-- Additional Obstacles -->
     <model name="obs_box_4">
-      <static>true</static><pose>-1.5 0 0.15 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.3 0.3 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.3 0.3 0.3</size></box></geometry><material><ambient>0.9 0.4 0.2 1</ambient></material></visual></link>
+      <static>true</static><pose>1.8 1.3 0.15 0 0 0</pose>
+      <link name="link"><collision name="c"><geometry><box><size>0.3 0.3 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.3 0.3 0.3</size></box></geometry><material><ambient>0.3 0.3 0.3 1</ambient></material></visual></link>
     </model>
 
-    <model name="obs_rect_4">
-      <static>true</static><pose>1.5 0 0.15 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.8 0.2 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.8 0.2 0.3</size></box></geometry><material><ambient>0.2 0.9 0.4 1</ambient></material></visual></link>
-    </model>
-
-    <model name="obs_box_5">
-      <static>true</static><pose>0 1.5 0.15 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.25 0.25 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.25 0.25 0.3</size></box></geometry><material><ambient>0.4 0.2 0.9 1</ambient></material></visual></link>
-    </model>
-
-    <model name="obs_rect_5">
-      <static>true</static><pose>0 -1.5 0.15 0 0 0</pose>
-      <link name="link"><collision name="c"><geometry><box><size>0.2 0.8 0.3</size></box></geometry></collision><visual name="v"><geometry><box><size>0.2 0.8 0.3</size></box></geometry><material><ambient>0.9 0.9 0.2 1</ambient></material></visual></link>
-    </model>
-
-    
   </world>
 </sdf>
