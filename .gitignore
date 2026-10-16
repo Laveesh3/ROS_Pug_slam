@@ -2,3 +2,6 @@ build/
 install/
 log/
 .vscode/
+__pycache__/
+*.pyc
+carto_log.txt

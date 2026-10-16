@@ -75,6 +75,9 @@ controller_server:
       motion_model: "DiffDrive"
       visualize: true
       regenerate_noises: true
+      TrajectoryVisualizer:
+        trajectory_step: 5
+        time_step: 3
       critics: [
         "ConstraintCritic", "CostCritic", "GoalCritic",
         "PathAlignCritic", "PathFollowCritic",
@@ -228,10 +231,24 @@ global_costmap:
       robot_base_frame: base_footprint
       robot_radius: 0.14
       transform_tolerance: 1.0
-      plugins: ["static_layer", "inflation_layer"]
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
       static_layer:
         plugin: "nav2_costmap_2d::StaticLayer"
         map_subscribe_transient_local: True
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        observation_sources: scan
+        scan:
+          topic: /scan
+          max_obstacle_height: 2.0
+          clearing: True
+          marking: True
+          data_type: "LaserScan"
+          raytrace_max_range: 10.0
+          raytrace_min_range: 0.15
+          obstacle_max_range: 9.5
+          obstacle_min_range: 0.15
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
         cost_scaling_factor: 3.5

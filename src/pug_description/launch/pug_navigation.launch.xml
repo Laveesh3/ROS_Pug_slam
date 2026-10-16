@@ -53,13 +53,18 @@
     <param name="use_sim_time" value="true"/>
   </node>
 
+  <arg name="use_p_controller" default="true"/>
+  <let name="gait_cmd_topic" value="/p_controller/cmd_vel" if="$(var use_p_controller)"/>
+  <let name="gait_cmd_topic" value="/cmd_vel" unless="$(var use_p_controller)"/>
+
   <!-- Pug Gait Controller -->
   <node pkg="pug_app" exec="pug_gait_controller" name="pug_gait_controller">
-    <param name="use_sim_time" value="true"/>
+    <param name="use_sim_time"    value="true"/>
+    <param name="cmd_vel_topic"   value="$(var gait_cmd_topic)"/>
   </node>
 
   <!-- ================================================================
-       NAV2 BRINGUP (Handles lifecycle and nodes correctly)
+       NAV2 BRINGUP (Handles map, AMCL localization, and global planner)
   ================================================================ -->
   <include file="$(find-pkg-share nav2_bringup)/launch/bringup_launch.py">
     <arg name="map" value="$(var map_yaml)"/>
@@ -70,9 +75,23 @@
     <arg name="log_level" value="info"/>
   </include>
 
+  <!-- P-Controller: Follows Nav2 /plan around obstacles using Proportional Control -->
+  <node pkg="pug_app" exec="p_controller" name="p_controller" if="$(var use_p_controller)">
+    <param name="use_sim_time"       value="true"/>
+    <param name="cmd_vel_topic"      value="$(var gait_cmd_topic)"/>
+    <param name="kp_dist"            value="1.0"/>
+    <param name="kp_yaw"             value="2.2"/>
+    <param name="lookahead_dist"     value="0.35"/>
+    <param name="max_linear_speed"   value="0.35"/>
+    <param name="min_linear_speed"   value="0.05"/>
+    <param name="max_angular_speed"  value="0.85"/>
+    <param name="xy_tolerance"       value="0.06"/>
+    <param name="yaw_tolerance"      value="0.08"/>
+  </node>
+
   <!-- RViz2 -->
   <node pkg="rviz2" exec="rviz2" name="rviz2"
-        args="-d $(find-pkg-share nav2_bringup)/rviz/nav2_default_view.rviz"
+        args="-d $(find-pkg-share pug_description)/rviz/pug_nav.rviz"
         if="$(var use_rviz)">
     <param name="use_sim_time" value="true"/>
   </node>

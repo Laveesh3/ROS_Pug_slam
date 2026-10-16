@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Trial 01 — SLAM Accuracy Metrics Notes</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+    color: #1a1a1a;
+    background: #f0f0f0;
+    margin: 0;
+    padding: 40px 20px;
+  }
+  .page {
+    background: white;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 70px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    border-radius: 4px;
+  }
+  h1 { font-size: 22px; color: #1a237e; border-bottom: 2px solid #1a237e; padding-bottom: 8px; }
+  h2 { font-size: 17px; color: #283593; margin-top: 30px; border-left: 4px solid #1a237e; padding-left: 10px; }
+  h3 { font-size: 14px; color: #37474f; margin-top: 18px; }
+  .meta { background: #e8eaf6; border-left: 4px solid #3f51b5; padding: 12px 16px; border-radius: 4px; margin-bottom: 24px; line-height: 1.8; }
+  .formula-box {
+    background: #f5f5f5;
+    border: 1px solid #ccc;
+    border-left: 4px solid #42a5f5;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    padding: 14px 18px;
+    border-radius: 4px;
+    margin: 10px 0;
+    color: #0d47a1;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 20px 0;
+    font-size: 13.5px;
+  }
+  thead tr th {
+    background: #1a237e;
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    border: 1px solid #283593;
+  }
+  tbody tr:nth-child(even) { background: #f5f7ff; }
+  tbody tr:nth-child(odd)  { background: #ffffff; }
+  tbody tr:hover           { background: #e8eaf6; }
+  tbody td {
+    padding: 9px 14px;
+    border: 1px solid #ddd;
+    vertical-align: middle;
+  }
+  .summary-table thead tr th { background: #1b5e20; border-color: #2e7d32; }
+  .summary-table tbody tr:nth-child(1) td { background: #e3f2fd; }
+  .summary-table tbody tr:nth-child(2) td { background: #fce4ec; }
+  .summary-table tbody tr:nth-child(3) td { background: #fff3e0; }
+  .summary-table tbody tr:nth-child(4) td { background: #e8f5e9; }
+  .summary-table tbody tr:nth-child(5) td { background: #f3e5f5; }
+  .summary-table tbody tr:nth-child(6) td { background: #e0f7fa; }
+  .conclusion { background: #f1f8e9; border: 1px solid #c5e1a5; border-radius: 6px; padding: 18px 22px; margin-top: 10px; }
+  .conclusion ol { margin: 0; padding-left: 20px; line-height: 2.0; }
+  .note { background: #fff8e1; border-left: 4px solid #ffc107; padding: 10px 14px; border-radius: 4px; font-size: 13px; margin: 8px 0; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 28px 0; }
+  strong { color: #1a237e; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>Trial 01 &mdash; SLAM Accuracy Metrics Notes</h1>
+
+  <div class="meta">
+    <strong>System:</strong> Cartographer SLAM &nbsp;|&nbsp; <strong>Sensors:</strong> LiDAR + IMU + Odometry<br>
+    <strong>Environment:</strong> Gazebo Simulation (4 walls + 8 pillars)<br>
+    <strong>Data File:</strong> comprehensive_report_trial_1.csv<br>
+    <strong>Total Timestamps:</strong> 30,209 &nbsp;|&nbsp; <strong>Total Time:</strong> 154.52 s &nbsp;|&nbsp; <strong>Total Distance:</strong> 19.94 m
+  </div>
+
+  <hr>
+
+  <!-- APE -->
+  <h2>1. APE &mdash; Absolute Position Error</h2>
+  <h3>What it means</h3>
+  <p>APE measures how far the SLAM-estimated position is from the actual Gazebo position at every single moment in time. It tells you the <strong>global accuracy</strong> of the map.</p>
+
+  <h3>Formula</h3>
+  <div class="formula-box">APE<sub>i</sub> = &radic; [ (x<sub>slam</sub> &minus; x<sub>gazebo</sub>)<sup>2</sup> + (y<sub>slam</sub> &minus; y<sub>gazebo</sub>)<sup>2</sup> ]</div>
+
+  <h3>Columns Used from Dataset</h3>
+  <table>
+    <thead><tr><th>Variable</th><th>CSV Column Name</th></tr></thead>
+    <tbody>
+      <tr><td>x<sub>slam</sub></td><td>SLAM_Estimated_X (m)</td></tr>
+      <tr><td>y<sub>slam</sub></td><td>SLAM_Estimated_Y (m)</td></tr>
+      <tr><td>x<sub>gazebo</sub></td><td>Gazebo_Actual_X (m)</td></tr>
+      <tr><td>y<sub>gazebo</sub></td><td>Gazebo_Actual_Y (m)</td></tr>
+    </tbody>
+  </table>
+  <div class="note">&#9432; The APE result is pre-calculated and already stored in the column <strong>Positional_Error (m)</strong> in the CSV. That column is used directly for all APE calculations.</div>
+
+  <h3>Values Found &mdash; Trial 01</h3>
+  <table>
+    <thead><tr><th>Statistic</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Mean APE</strong></td><td>0.0280 m &nbsp;(2.80 cm)</td></tr>
+      <tr><td>Max APE</td><td>0.0867 m &nbsp;(8.67 cm)</td></tr>
+      <tr><td>Min APE</td><td>0.0000 m</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <!-- RMSE -->
+  <h2>2. RMSE &mdash; Root Mean Square Error</h2>
+  <h3>What it means</h3>
+  <p>RMSE summarizes the APE across the <strong>entire trajectory into one single number</strong>. It squares the errors before averaging, so large errors are punished more heavily. It is the <strong>gold standard metric</strong> for reporting SLAM accuracy in research papers.</p>
+
+  <h3>Formula</h3>
+  <div class="formula-box">RMSE = &radic; [ (1/N) &times; &sum; APE<sub>i</sub><sup>2</sup> ]&nbsp;&nbsp;&nbsp; where N = 30,209</div>
+
+  <h3>Columns Used from Dataset</h3>
+  <table>
+    <thead><tr><th>Variable</th><th>CSV Column Name</th></tr></thead>
+    <tbody>
+      <tr><td>APE<sub>i</sub> &nbsp;(error at each step)</td><td>Positional_Error (m)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Calculation Steps</h3>
+  <ol>
+    <li>Take every value from the <em>Positional_Error (m)</em> column</li>
+    <li>Square each value: APE<sub>i</sub><sup>2</sup></li>
+    <li>Sum all squared values: &sum; APE<sub>i</sub><sup>2</sup></li>
+    <li>Divide by total count N</li>
+    <li>Take the square root &radic;</li>
+  </ol>
+
+  <h3>Values Found &mdash; Trial 01</h3>
+  <table>
+    <thead><tr><th>Statistic</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td><strong>RMSE</strong></td><td><strong>0.0351 m &nbsp;(3.51 cm)</strong></td></tr>
+      <tr><td>Accuracy (relative to distance)</td><td><strong>99.824 %</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="formula-box">Accuracy = (1 &minus; RMSE / Total Distance) &times; 100 = (1 &minus; 0.0351 / 19.94) &times; 100 = <strong>99.824 %</strong></div>
+
+  <hr>
+
+  <!-- RPE -->
+  <h2>3. RPE &mdash; Relative Pose Error</h2>
+  <h3>What it means</h3>
+  <p>RPE measures the <strong>local drift</strong> between consecutive SLAM pose estimates. Unlike APE and RMSE, RPE does not compare against Gazebo — it measures how smoothly and consistently the SLAM moves the robot from one step to the next. A low RPE means the SLAM is stable and not jumping around erratically.</p>
+
+  <h3>Formula</h3>
+  <div class="formula-box">
+    E<sub>i</sub> = (&Delta;T<sub>i</sub><sup>gazebo</sup>)<sup>&minus;1</sup> &times; &Delta;T<sub>i</sub><sup>slam</sup><br><br>
+    RPE<sub>i</sub> = &radic; [ (&Delta;x<sub>slam</sub> &minus; &Delta;x<sub>gazebo</sub>)<sup>2</sup> + (&Delta;y<sub>slam</sub> &minus; &Delta;y<sub>gazebo</sub>)<sup>2</sup> ]<br><br>
+    where &Delta;x<sub>i</sub> = x<sub>i</sub> &minus; x<sub>i&minus;1</sub>
+  </div>
+
+  <h3>Columns Used from Dataset</h3>
+  <table>
+    <thead><tr><th>Variable</th><th>CSV Column Name</th></tr></thead>
+    <tbody>
+      <tr><td>x<sub>slam</sub> (current row i)</td><td>SLAM_Estimated_X (m) — row i</td></tr>
+      <tr><td>x<sub>slam</sub> (previous row i&minus;1)</td><td>SLAM_Estimated_X (m) — row i&minus;1</td></tr>
+      <tr><td>y<sub>slam</sub> (current row i)</td><td>SLAM_Estimated_Y (m) — row i</td></tr>
+      <tr><td>y<sub>slam</sub> (previous row i&minus;1)</td><td>SLAM_Estimated_Y (m) — row i&minus;1</td></tr>
+      <tr><td>x<sub>gazebo</sub> (current row i)</td><td>Gazebo_Actual_X (m) — row i</td></tr>
+      <tr><td>x<sub>gazebo</sub> (previous row i&minus;1)</td><td>Gazebo_Actual_X (m) — row i&minus;1</td></tr>
+      <tr><td>y<sub>gazebo</sub> (current row i)</td><td>Gazebo_Actual_Y (m) — row i</td></tr>
+      <tr><td>y<sub>gazebo</sub> (previous row i&minus;1)</td><td>Gazebo_Actual_Y (m) — row i&minus;1</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Values Found &mdash; Trial 01</h3>
+  <table>
+    <thead><tr><th>Statistic</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Mean RPE</strong></td><td>0.0006706 m/step &nbsp;(0.067 cm per step)</td></tr>
+      <tr><td>Max RPE</td><td>0.0429 m/step</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <!-- Summary Table -->
+  <h2>Summary Results Table &mdash; Trial 01</h2>
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th>Full Name</th>
+        <th>Value</th>
+        <th>Unit</th>
+        <th>Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Mean APE</strong></td><td>Absolute Position Error (Mean)</td><td>0.0280</td><td>meters</td><td>Average SLAM error at any moment</td></tr>
+      <tr><td>Max APE</td><td>Absolute Position Error (Max)</td><td>0.0867</td><td>meters</td><td>Worst-case SLAM position error</td></tr>
+      <tr><td><strong>RMSE</strong></td><td>Root Mean Square Error</td><td><strong>0.0351</strong></td><td>meters</td><td>Overall global localization accuracy</td></tr>
+      <tr><td><strong>Accuracy</strong></td><td>Relative to total trajectory</td><td><strong>99.824</strong></td><td>%</td><td>SLAM accuracy over full 19.94 m path</td></tr>
+      <tr><td>Mean RPE</td><td>Relative Pose Error (Mean)</td><td>0.0006706</td><td>m/step</td><td>Average local drift between steps</td></tr>
+      <tr><td>Max RPE</td><td>Relative Pose Error (Max)</td><td>0.0429</td><td>m/step</td><td>Largest single-step jump in SLAM</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <!-- Conclusions -->
+  <h2>Key Conclusions for Paper</h2>
+  <div class="conclusion">
+    <ol>
+      <li>The Cartographer SLAM system maintained a global localization accuracy of <strong>99.82%</strong> over a trajectory of approximately 20 meters in simulation.</li>
+      <li>The <strong>RMSE of 3.51 cm</strong> demonstrates that the LiDAR + IMU + Odometry sensor fusion successfully suppresses odometry drift caused by the quadruped robot's leg slip.</li>
+      <li>The <strong>maximum APE never exceeded 8.67 cm</strong>, confirming the system never experienced a catastrophic localization failure during the simulation trial.</li>
+      <li>The <strong>mean RPE of 0.067 mm/step</strong> confirms the SLAM system maintains a smooth and consistent local trajectory without erratic pose jumps between sensor readings.</li>
+    </ol>
+  </div>
+
+</div>
+</body>
+</html>

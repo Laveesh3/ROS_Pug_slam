@@ -86,7 +86,8 @@ class PugGaitController(Node):
         self.declare_parameter('update_rate_hz', 50.0)
 
         self.declare_parameter('thigh_amplitude', 0.35)       # rad, thigh sweep
-        self.declare_parameter('calf_lift_amplitude', 0.45)   # rad, knee bend during swing
+        self.declare_parameter('calf_lift_amplitude', 0.50)   # rad, knee bend during swing
+        self.declare_parameter('rear_calf_multiplier', 1.45)  # Boost back leg knee flexion to clear ground
         self.declare_parameter('hip_turn_gain', 0.30)         # rad per rad/s angular.z
         self.declare_parameter('hip_strafe_gain', 0.30)       # rad per m/s linear.y
         # Hip stabilization: pushes stance legs outward to keep body level during trot
@@ -105,6 +106,7 @@ class PugGaitController(Node):
 
         self.thigh_amp = self.get_parameter('thigh_amplitude').value
         self.calf_amp = self.get_parameter('calf_lift_amplitude').value
+        self.rear_calf_mult = self.get_parameter('rear_calf_multiplier').value
         self.hip_turn_gain = self.get_parameter('hip_turn_gain').value
         self.hip_strafe_gain = self.get_parameter('hip_strafe_gain').value
         self.hip_stabilize_gain = self.get_parameter('hip_stabilize_gain').value
@@ -209,8 +211,17 @@ class PugGaitController(Node):
 
             thigh_angle = leg_sign * (self.thigh_amp * amp_factor) * leg_dir * math.cos(local_phase)
             # Bend the knee (lift the foot) only during the first half of swing phase.
-            # Enforce minimum calf lift of 0.35 rad so feet always clear the floor and never drag!
-            calf_lift = max(self.calf_amp * amp_factor, 0.35)
+            # When moving forward: back legs get extra clearance (1.35x boost, min 0.46 rad)
+            # so they clear the floor and never drag.
+            # During pure spot turn: keep all 4 legs symmetric (min 0.35 rad) so chassis stays level!
+            if moving:
+                is_rear = (x_sign < 0)
+                rear_boost = self.rear_calf_mult if is_rear else 1.0
+                min_lift = 0.46 if is_rear else 0.35
+                calf_lift = max(self.calf_amp * rear_boost * amp_factor, min_lift)
+            else:
+                calf_lift = max(self.calf_amp * amp_factor, 0.35)
+
             calf_angle = -leg_sign * calf_lift * max(0.0, math.sin(local_phase))
 
             # --- LATERAL BODY STABILIZATION ---

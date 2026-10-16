@@ -1,0 +1,64 @@
+<launch>
+  <let name="urdf_file" value="$(find-pkg-share pug_description)/urdf/rospug.urdf.xacro"/>
+  <let name="robot_description_content" value="$(command 'xacro $(var urdf_file)')"/>
+  <set_env name="GZ_SIM_RESOURCE_PATH" value="$(find-pkg-share pug_description)/.."/>
+
+  <!-- World file argument: defaults to warehouse_world.sdf, override with world:=<name>.sdf -->
+  <arg name="world" default="warehouse_world.sdf"/>
+  <arg name="use_rviz" default="true"/>
+
+  <!-- 1. Robot State Publisher -->
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher">
+    <param name="robot_description" value="$(var robot_description_content)"/>
+    <param name="use_sim_time" value="true"/>
+  </node>
+
+  <!-- 2. Clean previous Gazebo / TF cache -->
+  <executable cmd="bash -c 'killall -9 -o 5s gz ruby || true; ros2 daemon stop; sleep 1; ros2 daemon start'" output="screen"/>
+
+  <!-- 3. Launch Gazebo Sim -->
+  <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
+    <arg name="gz_args" value="-r $(find-pkg-share pug_description)/worlds/$(var world)"/>
+    <arg name="on_exit_shutdown" value="true"/>
+  </include>
+
+  <!-- 4. Spawn ROSPug Robot in Gazebo -->
+  <node pkg="ros_gz_sim" exec="create" name="spawn_pug"
+        args="-topic /robot_description -name pug -x 0.0 -y 0.0 -z 0.05"/>
+
+  <!-- 5. ROS 2 <-> Gazebo Transport Bridge -->
+  <node pkg="ros_gz_bridge" exec="parameter_bridge" name="bridge"
+        args="/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock
+              /scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan
+              /imu@sensor_msgs/msg/Imu[gz.msgs.IMU
+              /model/pug/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry">
+    <remap from="/model/pug/odometry" to="/odom"/>
+  </node>
+
+  <!-- 6. Odom to TF Broadcaster (Publishes odom -> base_footprint) -->
+  <node pkg="pug_app" exec="odom_to_tf" name="odom_to_tf">
+    <param name="use_sim_time" value="true"/>
+  </node>
+
+  <!-- 7. ros2_control Joint Spawners -->
+  <node pkg="controller_manager" exec="spawner" name="joint_state_broadcaster_spawner"
+        args="joint_state_broadcaster
+              --controller-manager /controller_manager
+              --controller-manager-timeout 30">
+    <param name="use_sim_time" value="true"/>
+  </node>
+
+  <node pkg="controller_manager" exec="spawner" name="controller_spawner"
+        args="joint_position_controller
+              --controller-manager /controller_manager
+              --controller-manager-timeout 30">
+    <param name="use_sim_time" value="true"/>
+  </node>
+
+  <!-- 8. RViz2 Visualization (Pure simulation inspection without Map display) -->
+  <node pkg="rviz2" exec="rviz2" name="rviz2"
+        args="-d $(find-pkg-share pug_description)/rviz/pug_sim.rviz"
+        if="$(var use_rviz)">
+    <param name="use_sim_time" value="true"/>
+  </node>
+</launch>

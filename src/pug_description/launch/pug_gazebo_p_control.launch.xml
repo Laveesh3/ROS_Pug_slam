@@ -1,0 +1,88 @@
+<launch>
+  <!-- ISOLATE SIMULATION FROM PHYSICAL ROBOT -->
+  <set_env name="ROS_LOCALHOST_ONLY" value="1"/>
+  
+  <arg name="world"            default="empty_world.sdf"/>
+  <arg name="use_rviz"         default="true"/>
+  <arg name="run_p_controller" default="true"/>
+  
+  <!-- Optional Default Goal parameters for P-Controller -->
+  <arg name="goal_x"           default="2.0"/>
+  <arg name="goal_y"           default="0.0"/>
+  <arg name="goal_yaw"         default="0.0"/>
+  <arg name="auto_start_goal"  default="false"/>
+
+  <let name="urdf_file"  value="$(find-pkg-share pug_description)/urdf/rospug.urdf.xacro"/>
+  <let name="robot_description_content" value="$(command 'xacro $(var urdf_file)')"/>
+
+  <set_env name="GZ_SIM_RESOURCE_PATH" value="$(find-pkg-share pug_description)/.."/>
+
+  <!-- 1. Robot State Publisher -->
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher">
+    <param name="robot_description" value="$(var robot_description_content)"/>
+    <param name="use_sim_time"      value="true"/>
+  </node>
+
+  <!-- 2. Gazebo Simulator -->
+  <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
+    <arg name="gz_args"          value="-r $(find-pkg-share pug_description)/worlds/$(var world)"/>
+    <arg name="on_exit_shutdown" value="true"/>
+  </include>
+
+  <!-- 3. Spawn Robot -->
+  <node pkg="ros_gz_sim" exec="create" name="spawn_pug"
+        args="-topic /robot_description -name pug -x 0.0 -y 0.0 -z 0.05"/>
+
+  <!-- 4. Gazebo <-> ROS 2 Bridge -->
+  <node pkg="ros_gz_bridge" exec="parameter_bridge" name="bridge"
+        args="/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock
+              /scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan
+              /imu@sensor_msgs/msg/Imu[gz.msgs.IMU
+              /model/pug/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry">
+    <remap from="/model/pug/odometry" to="/odom"/>
+  </node>
+
+  <!-- 5. Odom to TF Broadcaster (Publishes odom -> base_footprint) -->
+  <node pkg="pug_app" exec="odom_to_tf" name="odom_to_tf">
+    <param name="use_sim_time" value="true"/>
+  </node>
+
+  <!-- 6. ros2_control Joint Spawners -->
+  <node pkg="controller_manager" exec="spawner" name="joint_state_broadcaster_spawner"
+        args="joint_state_broadcaster --controller-manager /controller_manager --controller-manager-timeout 30">
+    <param name="use_sim_time" value="true"/>
+  </node>
+  <node pkg="controller_manager" exec="spawner" name="controller_spawner"
+        args="joint_position_controller --controller-manager /controller_manager --controller-manager-timeout 30">
+    <param name="use_sim_time" value="true"/>
+  </node>
+
+  <!-- 7. Pug Gait Controller (Translates /cmd_vel into 12 leg joint positions) -->
+  <node pkg="pug_app" exec="pug_gait_controller" name="pug_gait_controller">
+    <param name="use_sim_time" value="true"/>
+  </node>
+
+  <!-- 8. Simple Proportional (P) Controller Node (Gazebo Only) -->
+  <node pkg="pug_app" exec="simple_p_controller" name="simple_p_controller" if="$(var run_p_controller)">
+    <param name="use_sim_time"              value="true"/>
+    <param name="kp_dist"                   value="0.25"/>
+    <param name="kp_yaw"                    value="2.5"/>
+    <param name="max_linear_speed"          value="0.35"/>
+    <param name="min_linear_speed"          value="0.022"/>
+    <param name="max_angular_speed"         value="0.80"/>
+    <param name="xy_tolerance"              value="0.012"/>
+    <param name="yaw_tolerance"             value="0.08"/>
+    <param name="default_goal_x"            value="$(var goal_x)"/>
+    <param name="default_goal_y"            value="$(var goal_y)"/>
+    <param name="default_goal_yaw"          value="$(var goal_yaw)"/>
+    <param name="auto_start_default_goal"   value="$(var auto_start_goal)"/>
+  </node>
+
+  <!-- 9. RViz2 (Visualizes Robot in Odom frame with 2D Goal Pose tool) -->
+  <node pkg="rviz2" exec="rviz2" name="rviz2"
+        args="-d $(find-pkg-share pug_description)/rviz/pug_p_control.rviz"
+        if="$(var use_rviz)">
+    <param name="use_sim_time" value="true"/>
+  </node>
+
+</launch>
