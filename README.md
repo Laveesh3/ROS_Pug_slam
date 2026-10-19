@@ -120,13 +120,14 @@ The workspace provides two dedicated proportional controllers:
 ---
 
 ### Step 3: Run Cartographer SLAM in Simulation
-In a new terminal, launch Cartographer SLAM to generate a 2D occupancy grid map in Gazebo:
+To run Cartographer SLAM in simulation (spawns the robot in Gazebo, launches joint & gait controllers, and visualizes the real-time 2D occupancy grid map in RViz):
 
 ```bash
 cd ~/pug2_ws
 source install/setup.bash
-ros2 launch pug_description cartographer_lidar_imu_odom.launch.xml
+ros2 launch pug_description pug_lidar_imu_odom.launch.xml
 ```
+*(Optional: override the default world using `world:=warehouse_world_single_obstacle.sdf` or `world:=warehouse_world.sdf`)*.
 
 <p align="center">
   <img src="docs/images/cartographer_sim_mapping.png" alt="Cartographer 2D SLAM in Simulation" width="85%" />
