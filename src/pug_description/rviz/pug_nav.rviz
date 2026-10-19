@@ -417,17 +417,21 @@ Visualization Manager:
             Reliability Policy: Reliable
             Value: /transformed_global_plan
           Value: true
-        - Class: rviz_default_plugins/MarkerArray
+        - Alpha: 1.0
+          Buffer Length: 1
+          Class: rviz_default_plugins/Path
+          Color: 0; 255; 255
           Enabled: true
-          Name: MPPI Candidate Trajectories
-          Namespaces:
-            {}
+          Line Style: Lines
+          Line Width: 0.04
+          Name: P-Controller Path
           Topic:
             Depth: 5
             Durability Policy: Volatile
+            Filter size: 10
             History Policy: Keep Last
             Reliability Policy: Reliable
-            Value: /trajectories
+            Value: /p_controller/path
           Value: true
         - Class: rviz_default_plugins/Marker
           Enabled: true

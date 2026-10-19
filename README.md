@@ -245,6 +245,6 @@ python3 hardware_check/measure_local_position.py
 | :--- | :--- | :--- | :--- |
 | `/scan` / `/scan_corrected` | `sensor_msgs/msg/LaserScan` | TOF LiDAR (Sim / Hardware) | 2D Cartographer scan-matching |
 | `/imu` / `/imu_corrected` | `sensor_msgs/msg/Imu` | 6-Axis IMU | High-frequency posture and angular tracking |
-| `/odom` | `nav_msgs/msg/Odometry` | Wheel / Kinematic Estimator | Base trajectory tracking |
+| `/odom` | `nav_msgs/msg/Odometry` | LiDAR Odometry / Kinematic Estimator | Base trajectory tracking |
 | `/joint_states` | `sensor_msgs/msg/JointState` | Servo Encoders / Controller | Robot TF frame updates |
 | `/map` | `nav_msgs/msg/OccupancyGrid` | Cartographer Node | Generated 2D occupancy grid map |

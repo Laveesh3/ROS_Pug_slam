@@ -63,10 +63,10 @@ class PController(Node):
         self.declare_parameter('min_linear_speed', 0.05)    # m/s
         self.declare_parameter('max_angular_speed', 0.85)   # rad/s
         self.declare_parameter('lookahead_dist', 0.35)      # Lookahead pursuit distance along path (m)
-        self.declare_parameter('xy_tolerance', 0.06)        # meters (stopping radius)
-        self.declare_parameter('yaw_tolerance', 0.08)       # radians (~4.5 deg)
+        self.declare_parameter('xy_tolerance', 0.010)       # meters (stopping radius, 1.0 cm)
+        self.declare_parameter('yaw_tolerance', 0.10)       # radians (~5.7 deg)
         self.declare_parameter('heading_threshold', 0.40)   # radians (~23 deg) - turn in place if misaligned
-        self.declare_parameter('safety_stop_dist', 0.28)    # meters - pause if obstacle detected in front
+        self.declare_parameter('safety_stop_dist', 0.18)    # meters - pause linear motion if obstacle detected in front
         self.declare_parameter('repulsion_influence_dist', 0.65) # meters - begin reactive swerving
         self.declare_parameter('control_rate_hz', 20.0)     # Control loop rate
 
@@ -112,9 +112,14 @@ class PController(Node):
         self.goal_x = 0.0
         self.goal_y = 0.0
         self.goal_yaw = 0.0
+        self.user_goal_x = 0.0
+        self.user_goal_y = 0.0
+        self.user_goal_yaw = 0.0
+        self.has_user_goal = False
         self.has_goal = False
         self.xy_reached = False
         self.goal_reached = False
+        self.final_pos_err = 0.0
 
         self.last_log_time = self.get_clock().now()
 
@@ -173,36 +178,61 @@ class PController(Node):
         self.path_points = [(p.pose.position.x, p.pose.position.y) for p in msg.poses]
         self.path_frame = msg.header.frame_id if msg.header.frame_id else 'map'
 
-        # Final target is the last pose of the path
         final_pose = msg.poses[-1]
-        self.goal_x = final_pose.pose.position.x
-        self.goal_y = final_pose.pose.position.y
-        self.goal_yaw = quat_to_yaw(final_pose.pose.orientation)
+        now = self.get_clock().now()
+        is_recent_user_goal = (
+            self.has_user_goal and hasattr(self, 'user_goal_time') and
+            (now - self.user_goal_time).nanoseconds < 3_000_000_000
+        )
+        if is_recent_user_goal:
+            d = math.hypot(self.user_goal_x - final_pose.pose.position.x,
+                           self.user_goal_y - final_pose.pose.position.y)
+            # If the user-clicked goal is near the path's endpoint (< 0.50m), snap to exact user goal!
+            if d < 0.50:
+                self.goal_x = self.user_goal_x
+                self.goal_y = self.user_goal_y
+                self.goal_yaw = self.user_goal_yaw
+                self.path_points.append((self.goal_x, self.goal_y))
+            else:
+                self.goal_x = final_pose.pose.position.x
+                self.goal_y = final_pose.pose.position.y
+                self.goal_yaw = quat_to_yaw(final_pose.pose.orientation)
+        else:
+            self.goal_x = final_pose.pose.position.x
+            self.goal_y = final_pose.pose.position.y
+            self.goal_yaw = quat_to_yaw(final_pose.pose.orientation)
 
         self.has_path = True
         self.has_goal = True
         self.xy_reached = False
         self.goal_reached = False
         self.obstacle_blocked_time = None
+        self.final_pos_err = 0.0
 
         self.get_logger().info(
-            f"[P-Controller] Received new Nav2 path ({len(self.path_points)} points) in frame '{self.path_frame}'! "
-            f"Goal: ({self.goal_x:.2f}, {self.goal_y:.2f})")
+            f"[P-Controller] Following Nav2 path ({len(self.path_points)} points) to target: ({self.goal_x:.2f}, {self.goal_y:.2f})")
 
     def goal_callback(self, msg: PoseStamped):
-        """Single point goal (standalone mode)."""
-        self.goal_x = msg.pose.position.x
-        self.goal_y = msg.pose.position.y
-        self.goal_yaw = quat_to_yaw(msg.pose.orientation)
+        """Single point goal (or Nav2 RViz goal)."""
+        self.user_goal_x = msg.pose.position.x
+        self.user_goal_y = msg.pose.position.y
+        self.user_goal_yaw = quat_to_yaw(msg.pose.orientation)
+        self.user_goal_time = self.get_clock().now()
+        self.has_user_goal = True
+
+        self.goal_x = self.user_goal_x
+        self.goal_y = self.user_goal_y
+        self.goal_yaw = self.user_goal_yaw
         self.path_points = [(self.goal_x, self.goal_y)]
-        self.path_frame = msg.header.frame_id if msg.header.frame_id else 'odom'
+        self.path_frame = msg.header.frame_id if msg.header.frame_id else 'map'
         self.has_path = True
         self.has_goal = True
         self.xy_reached = False
         self.goal_reached = False
         self.obstacle_blocked_time = None
+        self.final_pos_err = 0.0
         self.get_logger().info(
-            f"[P-Controller] Direct Goal: ({self.goal_x:.2f}, {self.goal_y:.2f}), yaw={math.degrees(self.goal_yaw):.1f}°")
+            f"[P-Controller] Direct Target Set: ({self.goal_x:.2f}, {self.goal_y:.2f}), yaw={math.degrees(self.goal_yaw):.1f}°")
 
     def find_lookahead_point(self):
         """Pure Pursuit: Find lookahead point along the path ahead of the robot."""
@@ -372,6 +402,16 @@ class PController(Node):
         cmd = Twist()
         self.pub_cmd_vel.publish(cmd)
 
+    def clear_visuals(self):
+        m = Marker()
+        m.header.frame_id = self.path_frame if self.path_frame else 'map'
+        m.id = 0
+        m.action = Marker.DELETE
+        self.pub_marker.publish(m)
+        path = Path()
+        path.header.frame_id = self.path_frame if self.path_frame else 'map'
+        self.pub_path.publish(path)
+
     def control_loop(self):
         if not self.has_goal or not self.update_robot_pose():
             return
@@ -384,37 +424,21 @@ class PController(Node):
         if not self.xy_reached:
             if dist_to_final <= self.xy_tol:
                 self.xy_reached = True
+                self.final_pos_err = dist_to_final
                 self.get_logger().info(
-                    f"[P-Controller] Reached Target Position! Error: {dist_to_final*100:.1f} cm. Now aligning final yaw.")
+                    f"[P-Controller] Reached Target Position! Error: {dist_to_final*100:.1f} cm (Target: <= {self.xy_tol*100:.1f} cm). Aligning yaw.")
             else:
                 final_heading_err = normalize_angle(
                     math.atan2(self.goal_y - self.current_y, self.goal_x - self.current_x) - self.current_yaw)
-                if dist_to_final < 0.035 and abs(final_heading_err) > (math.pi / 2.0 - 0.05):
+                if dist_to_final <= (self.xy_tol + 0.003) and abs(final_heading_err) > (math.pi / 2.0 - 0.05):
                     self.xy_reached = True
+                    self.final_pos_err = dist_to_final
 
         cmd = Twist()
 
         if not self.xy_reached:
             # --- Dynamic Obstacle Avoidance via APF ---
             rep_w, speed_factor, min_front = self.compute_obstacle_repulsion()
-
-            # If obstacle is directly blocking within safety distance: pause and trigger replan
-            if min_front < self.safety_dist:
-                self.stop_robot()
-                if self.obstacle_blocked_time is None:
-                    self.obstacle_blocked_time = now
-                else:
-                    blocked_sec = (now - self.obstacle_blocked_time).nanoseconds / 1e9
-                    if blocked_sec > 1.2:
-                        self.trigger_replanning()
-
-                if should_log:
-                    self.last_log_time = now
-                    self.get_logger().warn(
-                        f"[P-Controller] Obstacle at {min_front:.2f}m in front! Pausing motion & waiting for path.")
-                return
-
-            self.obstacle_blocked_time = None
 
             # Lookahead target along path
             target_x, target_y = self.find_lookahead_point()
@@ -427,6 +451,28 @@ class PController(Node):
 
             # Combined Steering: P-Controller + APF Repulsive Deflection
             combined_wz = (self.kp_yaw * heading_err) + rep_w
+
+            # If obstacle is directly blocking within safety distance:
+            # Zero out forward drive (vx = 0), but ALLOW steering (wz) so the robot can pivot away towards the path!
+            if min_front < self.safety_dist:
+                cmd.linear.x = 0.0
+                cmd.angular.z = clamp(combined_wz, -self.max_w, self.max_w)
+                self.pub_cmd_vel.publish(cmd)
+
+                if self.obstacle_blocked_time is None:
+                    self.obstacle_blocked_time = now
+                else:
+                    blocked_sec = (now - self.obstacle_blocked_time).nanoseconds / 1e9
+                    if blocked_sec > 2.0:
+                        self.trigger_replanning()
+
+                if should_log:
+                    self.last_log_time = now
+                    self.get_logger().warn(
+                        f"[P-Controller] Obstacle at {min_front:.2f}m! Pivoting to avoid (wz={cmd.angular.z:.2f}).")
+                return
+
+            self.obstacle_blocked_time = None
 
             if dist_to_final > 0.12 and abs(heading_err) > self.heading_thresh:
                 # Dynamic differential curve towards path point with forward crawl so it never stalls
@@ -442,9 +488,9 @@ class PController(Node):
                     cmd.linear.x = clamp(raw_vx, self.min_v * speed_factor, self.max_v)
                     cmd.angular.z = clamp(combined_wz, -self.max_w, self.max_w)
                 else:
-                    # Micro-creep into the goal
-                    cmd.linear.x = clamp(raw_vx, 0.022 * speed_factor, 0.065)
-                    cmd.angular.z = clamp(combined_wz, -0.35, 0.35)
+                    # Micro-creep into the goal (0.022 m/s forward = 1.1 mm per tick at 20 Hz)
+                    cmd.linear.x = clamp(raw_vx, 0.022 * speed_factor, 0.045)
+                    cmd.angular.z = clamp(combined_wz, -0.20, 0.20)
 
                 state_str = "Avoiding Obstacle" if abs(rep_w) > 0.1 else "Following Path"
 
@@ -461,24 +507,27 @@ class PController(Node):
             yaw_err = normalize_angle(self.goal_yaw - self.current_yaw)
 
             if abs(yaw_err) > self.yaw_tol:
-                # Gentle micro-pivoting (max 0.25 rad/s) so legs don't cause lateral slip
-                wz = clamp(self.kp_yaw * yaw_err, -0.25, 0.25)
+                # Gentle micro-pivoting (max 0.20 rad/s) so legs don't cause lateral slip
+                wz = clamp(self.kp_yaw * yaw_err, -0.20, 0.20)
                 cmd.linear.x = 0.0
                 cmd.angular.z = wz
                 self.pub_cmd_vel.publish(cmd)
 
                 if should_log:
                     self.last_log_time = now
+                    curr_pos_err = min(self.final_pos_err, dist_to_final) * 100.0
                     self.get_logger().info(
-                        f"[Aligning Final Yaw] Pos Reached (err={dist_to_final*100:.1f}cm) | Yaw Err: {math.degrees(yaw_err):.1f}°")
+                        f"[Aligning Final Yaw] Pos Error: {curr_pos_err:.1f} cm | Yaw Err: {math.degrees(yaw_err):.1f}°")
             else:
                 # Step 3: Fully Reached!
                 if not self.goal_reached:
                     self.stop_robot()
+                    self.clear_visuals()
                     self.goal_reached = True
                     self.has_goal = False
                     self.has_path = False
-                    pos_err_cm = dist_to_final * 100.0
+                    self.has_user_goal = False
+                    pos_err_cm = min(self.final_pos_err, dist_to_final) * 100.0
                     yaw_err_deg = abs(math.degrees(yaw_err))
                     self.get_logger().info(
                         f"[P-Controller] *** NAV GOAL REACHED! *** Target: ({self.goal_x:.2f}, {self.goal_y:.2f}) | "

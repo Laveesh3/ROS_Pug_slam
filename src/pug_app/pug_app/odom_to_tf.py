@@ -15,10 +15,9 @@ class OdomToTf(Node):
             self.odom_callback,
             10)
 
-        # Relay MPPI controller's optimal trajectory to /local_plan so standard Nav2 RViz displays show the local planner line
+        # Relay P-controller trajectory to /local_plan so standard Nav2 RViz displays show the local planner line
         self.local_plan_pub = self.create_publisher(Path, '/local_plan', 10)
-        self.create_subscription(Path, '/optimal_trajectory', self._optimal_cb, 10)
-        self.create_subscription(Path, '/controller_server/optimal_trajectory', self._optimal_cb, 10)
+        self.create_subscription(Path, '/p_controller/path', self._optimal_cb, 10)
 
     def _optimal_cb(self, msg: Path):
         self.local_plan_pub.publish(msg)
